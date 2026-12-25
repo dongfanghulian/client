@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>东方互联 · Linux 全版本使用教程（v1.8.3）</title>
+  <style>
+    :root {
+      --page: #F7F7F5;
+      --card: #FFFFFF;
+      --card-sub: #FAFAF8;
+      --line: #ECECE8;
+      --line-strong: #DFDFDA;
+      --ink: #1C1C1E;
+      --ink-sub: #48484A;
+      --dim: #7C7C82;
+      --faint: #AEAEB2;
+      --fill: #EDEDEA;
+      --brand: #C8102E;
+      --brand-mist: #FCEBEB;
+      --brand-press: #A3021A;
+      --green: #22A04F;
+      --green-bg: #E4F5EE;
+      --green-fg: #1A6E4E;
+      --blue: #2563EB;
+      --blue-bg: #EAF2FF;
+      --blue-fg: #1D4ED8;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --slate-bg: #E6EBF2;
+      --slate-fg: #3E4A5A;
+      --code-bg: #18181B;
+      --code-ink: #F4F4F5;
+      --code-dim: #A1A1AA;
+      --shadow: 0 2px 10px rgba(28, 28, 30, .05);
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --page: #141412;
+        --card: #1E1E1B;
+        --card-sub: #252521;
+        --line: #32322D;
+        --line-strong: #43433D;
+        --ink: #ECEAE3;
+        --ink-sub: #C8C6BE;
+        --dim: #9A988F;
+        --faint: #6E6C64;
+        --fill: #2B2B27;
+        --brand: #FF6B7E;
+        --brand-mist: #3A1C21;
+        --brand-press: #FF8E9D;
+        --green: #4ADE80;
+        --green-bg: #163026;
+        --green-fg: #7FCFAE;
+        --blue: #60A5FA;
+        --blue-bg: #172742;
+        --blue-fg: #93C5FD;
+        --amber: #FBBF24;
+        --amber-bg: #362811;
+        --slate-bg: #262C35;
+        --slate-fg: #B8C4D4;
+        --code-bg: #101012;
+        --code-ink: #F4F4F5;
+        --code-dim: #8A8A95;
+        --shadow: 0 4px 16px rgba(0, 0, 0, .35);
+      }
+    }
+    :root[data-theme="dark"] {
+      --page: #141412;
+      --card: #1E1E1B;
+      --card-sub: #252521;
+      --line: #32322D;
+      --line-strong: #43433D;
+      --ink: #ECEAE3;
+      --ink-sub: #C8C6BE;
+      --dim: #9A988F;
+      --faint: #6E6C64;
+      --fill: #2B2B27;
+      --brand: #FF6B7E;
+      --brand-mist: #3A1C21;
+      --brand-press: #FF8E9D;
+      --green: #4ADE80;
+      --green-bg: #163026;
+      --green-fg: #7FCFAE;
+      --blue: #60A5FA;
+      --blue-bg: #172742;
+      --blue-fg: #93C5FD;
+      --amber: #FBBF24;
+      --amber-bg: #362811;
+      --slate-bg: #262C35;
+      --slate-fg: #B8C4D4;
+      --code-bg: #101012;
+      --code-ink: #F4F4F5;
+      --code-dim: #8A8A95;
+      --shadow: 0 4px 16px rgba(0, 0, 0, .35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                   "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    /* ── Topbar ── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--brand);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.5px;
+    }
+    .version-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--brand-mist);
+      color: var(--brand);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--ink-sub);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 8px;
+      transition: background .15s, color .15s;
+    }
+    .nav a:hover {
+      background: var(--fill);
+      color: var(--ink);
+    }
+    .theme-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .theme-btn:hover { background: var(--fill); }
+
+    /* ── Main Container ── */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, var(--card) 0%, var(--card-sub) 100%);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 32px 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--brand-mist) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--brand);
+      background: var(--brand-mist);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 18px;
+      color: var(--ink-sub);
+      max-width: 780px;
+    }
+    .hero-badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--fill);
+      color: var(--ink-sub);
+      font-weight: 500;
+    }
+    .chip.green { background: var(--green-bg); color: var(--green-fg); }
+    .chip.blue { background: var(--blue-bg); color: var(--blue-fg); }
+
+    /* ── Interactive Wizard ── */
+    .wizard {
+      background: var(--card);
+      border: 1.5px solid var(--brand);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+    }
+    .wizard-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .wizard-head h2 {
+      margin: 0;
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .wizard-step-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--dim);
+      margin: 14px 0 8px;
+    }
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .opt-btn {
+      text-align: left;
+      border: 1.5px solid var(--line-strong);
+      background: var(--card-sub);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 13px 15px;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .opt-btn:hover { border-color: var(--brand); }
+    .opt-btn.active {
+      border-color: var(--brand);
+      background: var(--brand-mist);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 18%, transparent);
+    }
+    .opt-title { font-weight: 700; font-size: 14.5px; margin-bottom: 3px; }
+    .opt-desc { font-size: 12.5px; color: var(--dim); line-height: 1.45; }
+    .wizard-result {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: var(--card-sub);
+      border: 1px solid var(--line-strong);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+    @media (max-width: 680px) {
+      .wizard-result { grid-template-columns: 1fr; }
+    }
+    .rec-pkg {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--brand);
+      word-break: break-all;
+    }
+    .rec-meta {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--ink-sub);
+    }
+    .cta-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--brand);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .cta-link:hover { background: var(--brand-press); }
+    .cta-link.secondary {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+    }
+    .cta-link.secondary:hover { background: var(--fill); }
+    .pkg-dl-link {
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .pkg-dl-link:hover { text-decoration: underline; }
+
+    /* ── Sections ── */
+    section.chapter {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      scroll-margin-top: 74px;
+    }
+    @media (max-width: 640px) {
+      section.chapter { padding: 20px 16px; }
+    }
+    .chapter-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .chapter-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--brand-mist);
+      color: var(--brand);
+      font-weight: 800;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .chapter-head h2 {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.3;
+    }
+    .chapter-sub {
+      font-size: 13px;
+      color: var(--dim);
+      margin-top: 2px;
+    }
+    h3 {
+      font-size: 16.5px;
+      margin: 22px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ── SVG Diagram Card ── */
+    .figure {
+      margin: 18px 0 22px;
+      background: var(--card-sub);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      overflow-x: auto;
+    }
+    .figure svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+    .figure-caption {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--dim);
+      margin-top: 10px;
+    }
+
+    /* ── Tables ── */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+    }
+    th, td {
+      padding: 11px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      background: var(--card-sub);
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--fill);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* ── Code Blocks with Copy ── */
+    .code-box {
+      position: relative;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: 12px;
+      margin: 12px 0 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 14px;
+      background: rgba(255,255,255,.04);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      font-size: 12px;
+      color: var(--code-dim);
+    }
+    .copy-btn {
+      border: 1px solid rgba(255,255,255,.18);
+      background: transparent;
+      color: #E4E4E7;
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,.1); }
+    .copy-btn.copied {
+      background: #166534;
+      border-color: #22C55E;
+      color: #fff;
+    }
+    pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    /* ── Callouts ── */
+    .callout {
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 14px;
+      border-left: 4px solid var(--brand);
+      background: var(--brand-mist);
+    }
+    .callout.green { border-left-color: var(--green); background: var(--green-bg); }
+    .callout.blue { border-left-color: var(--blue); background: var(--blue-bg); }
+    .callout.amber { border-left-color: var(--amber); background: var(--amber-bg); }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* ── Cards Grid ── */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+    .mini-card {
+      background: var(--card-sub);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 16px;
+    }
+    .mini-card h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mini-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-sub);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--fill);
+      color: var(--ink-sub);
+    }
+    .tag.red { background: var(--brand-mist); color: var(--brand); }
+    .tag.green { background: var(--green-bg); color: var(--green-fg); }
+    .tag.blue { background: var(--blue-bg); color: var(--blue-fg); }
+
+    /* ── Tabs ── */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 14px 0 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+    .tab-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--card-sub);
+      color: var(--ink-sub);
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ── FAQ Accordion ── */
+    details.faq {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card-sub);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    details.faq summary {
+      padding: 13px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after {
+      content: "+";
+      font-size: 18px;
+      color: var(--dim);
+      font-weight: 400;
+    }
+    details.faq[open] summary::after { content: "−"; color: var(--brand); }
+    .faq-body {
+      padding: 0 16px 14px;
+      font-size: 14px;
+      color: var(--ink-sub);
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--dim);
+      font-size: 13px;
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-badge">东</span>
+      <span>东方互联 · Linux 全版本使用教程</span>
+      <span class="version-pill">v1.8.3</span>
+    </a>
+    <nav class="nav">
+      <a href="#wizard">智能选包</a>
+      <a href="#matrix">6版本对比</a>
+      <a href="#arch">查架构</a>
+      <a href="#gui">桌面图形版</a>
+      <a href="#cli">精简命令行</a>
+      <a href="#docker">软路由Docker</a>
+      <a href="#rules">分流规则</a>
+      <a href="#faq">排障</a>
+      <a href="https://github.com/dongfanghulian/client" target="_blank" rel="noopener">下载中心</a>
+      <button class="theme-btn" id="themeToggle" type="button">切换明暗</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container" id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-eyebrow">自研 Rx2APP 内核 · 全架构 Debian 12 Bookworm 原生构建</div>
+    <h1>一份教程看懂 Linux 全部 6 个版本怎么选、怎么装、怎么用</h1>
+    <p>
+      东方互联 Linux 1.8.3 针对不同设备与使用习惯，提供了 <strong>桌面图形版（GUI）</strong>、<strong>精简命令行版（CLI）</strong>、<strong>软路由 / NAS Docker 版</strong> 三大形态，每种形态均同时提供 <strong>x86_64（AMD64）</strong> 与 <strong>ARM64（AArch64）</strong> 两种架构，底层统一搭载自研 Rx2APP 协议内核（26 种协议组合、内置地理分流、入口 IP 动态自愈、主/分流节点完全隔离）。
+    </p>
+    <div class="hero-badges">
+      <span class="chip green">✓ GNOME / Unity / KDE Plasma 5 &amp; 6 原生系统代理</span>
+      <span class="chip blue">✓ 软路由断网重拨自动恢复</span>
+      <span class="chip">✓ 环境变量登录纯内存不落盘</span>
+      <span class="chip">✓ 屏蔽代理 QUIC / IPv6 开关</span>
+    </div>
+  </div>
+
+  <!-- Interactive Picker -->
+  <div class="wizard" id="wizard">
+    <div class="wizard-head">
+      <h2>🎯 3 秒智能选包向导（点两下直接告诉你下哪个文件）</h2>
+      <span class="tag red">共 6 个正式发布包</span>
+    </div>
+
+    <div class="wizard-step-label">第 1 步：您打算在哪类 Linux 设备上使用？</div>
+    <div class="option-grid" id="sceneGroup">
+      <button type="button" class="opt-btn active" data-scene="gui">
+        <div class="opt-title">🖥️ Linux 桌面电脑</div>
+        <div class="opt-desc">有显示器与桌面环境（Ubuntu / Debian / Arch / KDE / 树莓派桌面），想点鼠标操作，同时保留终端命令。</div>
+      </button>
+      <button type="button" class="opt-btn" data-scene="cli">
+        <div class="opt-title">⌨️ Linux 服务器 / 无桌面树莓派</div>
+        <div class="opt-desc">纯 SSH 终端、云服务器、VPS 或极简树莓派，需要体积小、无 GTK 依赖、支持菜单与 systemd 常驻。</div>
+      </button>
+      <button type="button" class="opt-btn" data-scene="docker">
+        <div class="opt-title">📦 软路由 / NAS / Docker 平台</div>
+        <div class="opt-desc">iStoreOS、OpenWrt、爱快、群晖、威联通、飞牛、PVE 等，给局域网其他设备或同机容器提供代理出口。</div>
+      </button>
+    </div>
+
+    <div class="wizard-step-label">第 2 步：设备的 CPU 架构是什么？（不确定可看下方第 2 章执行 <code>uname -m</code>）</div>
+    <div class="option-grid" id="archGroup">
+      <button type="button" class="opt-btn active" data-arch="x64">
+        <div class="opt-title">x86_64 / AMD64（最常见）</div>
+        <div class="opt-desc">Intel / AMD 处理器：普通台式机、笔记本、N100/J4125 软路由、爱快、群晖 x86、PVE/ESXi、常见 VPS。</div>
+      </button>
+      <button type="button" class="opt-btn" data-arch="arm64">
+        <div class="opt-title">ARM64 / AArch64</div>
+        <div class="opt-desc">ARM 处理器：树莓派 4B/5、FriendlyElec R4S/R5S/R6S、香橙派、ARM 架构 NAS、甲骨文免费 ARM 服务器。</div>
+      </button>
+    </div>
+
+    <div class="wizard-result" id="wizardResult">
+      <div>
+        <div style="font-size:12.5px;color:var(--dim);margin-bottom:4px;">推荐您下载这个安装包（固定最新版直链）：</div>
+        <div class="rec-pkg" id="recFile">dfhl-linux-x64.tar.gz</div>
+        <div class="rec-meta" id="recDesc">Linux 桌面图形版（x86_64，约 30 MB）：支持 GNOME / Unity / KDE Plasma 5 &amp; 6 原生系统代理、PAC 与系统 TUN 全局接管，内置 dfhld 命令行工具。</div>
+      </div>
+      <div class="cta-actions">
+        <a class="cta-link" id="recDownload" href="https://github.com/dongfanghulian/client/releases/latest/download/dfhl-linux-x64.tar.gz">直接下载</a>
+        <a class="cta-link secondary" id="recJump" href="#gui">查看安装步骤 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapter 1 -->
+  <section class="chapter" id="matrix">
+    <div class="chapter-head">
+      <span class="chapter-num">1</span>
+      <div>
+        <h2>6 个版本全景对比：到底有什么区别？</h2>
+        <div class="chapter-sub">三大使用形态 × 两种 CPU 架构，按场景精准匹配，绝不装错</div>
+      </div>
+    </div>
+
+    <div class="figure">
+      <svg viewBox="0 0 920 330" width="920" height="330" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#8A8A8E" />
+          </marker>
+        </defs>
+        <!-- Top Root -->
+        <rect x="290" y="12" width="340" height="54" rx="12" fill="#C8102E" />
+        <text x="460" y="36" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">东方互联 Linux v1.8.3（统一 Rx2APP 内核）</text>
+        <text x="460" y="55" text-anchor="middle" fill="#FCEBEB" font-size="11.5">26 种协议组合 · 内置地理规则 · 入口 IP 热自愈 · 主/分流隔离</text>
+
+        <!-- Connectors -->
+        <path d="M 460 66 L 460 92 M 160 92 L 760 92 M 160 92 L 160 116 M 460 92 L 460 116 M 760 92 L 760 116" stroke="#8A8A8E" stroke-width="1.8" fill="none" />
+
+        <!-- Branch 1: GUI -->
+        <rect x="25" y="118" width="270" height="196" rx="14" fill="#FFFFFF" stroke="#DFDFDA" stroke-width="1.5" />
+        <rect x="25" y="118" width="270" height="38" rx="14" fill="#EAF2FF" />
+        <text x="160" y="142" text-anchor="middle" fill="#1D4ED8" font-size="14" font-weight="700">① 桌面图形版（GUI + 内置 dfhld）</text>
+        <text x="42" y="176" fill="#1C1C1E" font-size="12.5" font-weight="600">适用：Ubuntu / Debian / KDE / 树莓派桌面</text>
+        <text x="42" y="198" fill="#5F5E5A" font-size="12">• 完整图形界面（商店/收藏/日志搜索/活跃连接）</text>
+        <text x="42" y="217" fill="#5F5E5A" font-size="12">• 原生支持 GNOME 与 KDE 系统代理 + PAC</text>
+        <text x="42" y="236" fill="#5F5E5A" font-size="12">• 支持系统 TUN 全局接管，并内置 dfhld</text>
+        <rect x="40" y="252" width="240" height="22" rx="6" fill="#F7F7F5" stroke="#ECECE8" />
+        <text x="160" y="267" text-anchor="middle" fill="#C8102E" font-size="11.5" font-family="monospace">dfhl-linux-x64.tar.gz (30MB)</text>
+        <rect x="40" y="280" width="240" height="22" rx="6" fill="#F7F7F5" stroke="#ECECE8" />
+        <text x="160" y="295" text-anchor="middle" fill="#C8102E" font-size="11.5" font-family="monospace">dfhl-linux-arm64.tar.gz (29MB)</text>
+
+        <!-- Branch 2: CLI -->
+        <rect x="325" y="118" width="270" height="196" rx="14" fill="#FFFFFF" stroke="#DFDFDA" stroke-width="1.5" />
+        <rect x="325" y="118" width="270" height="38" rx="14" fill="#E4F5EE" />
+        <text x="460" y="142" text-anchor="middle" fill="#1A6E4E" font-size="14" font-weight="700">② 精简命令行版（纯无头 dfhld）</text>
+        <text x="342" y="176" fill="#1C1C1E" font-size="12.5" font-weight="600">适用：Linux 服务器 / VPS / 无桌面树莓派</text>
+        <text x="342" y="198" fill="#5F5E5A" font-size="12">• 体积仅 ~12MB，零 GTK 图形库依赖</text>
+        <text x="342" y="217" fill="#5F5E5A" font-size="12">• 无需 root、无需 TUN，普通用户直接跑</text>
+        <text x="342" y="236" fill="#5F5E5A" font-size="12">• 中文交互菜单 + systemd + 断网自愈</text>
+        <rect x="340" y="252" width="240" height="22" rx="6" fill="#F7F7F5" stroke="#ECECE8" />
+        <text x="460" y="267" text-anchor="middle" fill="#1A6E4E" font-size="11.5" font-family="monospace">dfhld-linux-x64.tar.gz (12MB)</text>
+        <rect x="340" y="280" width="240" height="22" rx="6" fill="#F7F7F5" stroke="#ECECE8" />
+        <text x="460" y="295" text-anchor="middle" fill="#1A6E4E" font-size="11.5" font-family="monospace">dfhld-linux-arm64.tar.gz (12MB)</text>
+
+        <!-- Branch 3: Docker -->
+        <rect x="625" y="118" width="270" height="196" rx="14" fill="#FFFFFF" stroke="#DFDFDA" stroke-width="1.5" />
+        <rect x="625" y="118" width="270" height="38" rx="14" fill="#FCEBEB" />
+        <text x="760" y="142" text-anchor="middle" fill="#C8102E" font-size="14" font-weight="700">③ 软路由 / NAS Docker 镜像版</text>
+        <text x="642" y="176" fill="#1C1C1E" font-size="12.5" font-weight="600">适用：iStoreOS / OpenWrt / 爱快 / NAS</text>
+        <text x="642" y="198" fill="#5F5E5A" font-size="12">• 自带 Debian 12 glibc，无视宿主机 musl</text>
+        <text x="642" y="217" fill="#5F5E5A" font-size="12">• 局域网共享 SOCKS5+HTTP，零特权运行</text>
+        <text x="642" y="236" fill="#5F5E5A" font-size="12">• 环境变量凭据不落盘 + 健康检查 + 重拨自愈</text>
+        <rect x="640" y="252" width="240" height="22" rx="6" fill="#F7F7F5" stroke="#ECECE8" />
+        <text x="760" y="267" text-anchor="middle" fill="#C8102E" font-size="11.5" font-family="monospace">dfhl-docker-amd64.zip (42MB)</text>
+        <rect x="640" y="280" width="240" height="22" rx="6" fill="#F7F7F5" stroke="#ECECE8" />
+        <text x="760" y="295" text-anchor="middle" fill="#C8102E" font-size="11.5" font-family="monospace">dfhl-docker-arm64.zip (49MB)</text>
+      </svg>
+      <div class="figure-caption">图 1：东方互联 Linux 1.8.3 三大形态 × 双架构（6 个版本）全景选型图</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>安装包名称</th>
+            <th>形态 &amp; 架构</th>
+            <th>大小</th>
+            <th>最适合的设备与场景</th>
+            <th>权限与系统要求</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a class="pkg-dl-link" href="https://github.com/dongfanghulian/client/releases/latest/download/dfhl-linux-x64.tar.gz"><code>dfhl-linux-x64.tar.gz</code></a></td>
+            <td><span class="tag blue">桌面 GUI</span> <code>x86_64</code></td>
+            <td>30.0 MB</td>
+            <td>Intel/AMD 桌面电脑（Ubuntu / Debian / Arch / Fedora / KDE）</td>
+            <td>glibc ≥ 2.36；系统代理免 root；TUN 需一次性 <code>sudo</code> 安装服务</td>
+          </tr>
+          <tr>
+            <td><a class="pkg-dl-link" href="https://github.com/dongfanghulian/client/releases/latest/download/dfhl-linux-arm64.tar.gz"><code>dfhl-linux-arm64.tar.gz</code></a></td>
+            <td><span class="tag blue">桌面 GUI</span> <code>arm64</code></td>
+            <td>29.3 MB</td>
+            <td>树莓派桌面版、飞腾/鲲鹏桌面、ARM Linux 笔记本/工作站</td>
+            <td>同上（全套原生 ARM64，同时内置 <code>dfhld</code>）</td>
+          </tr>
+          <tr>
+            <td><a class="pkg-dl-link" href="https://github.com/dongfanghulian/client/releases/latest/download/dfhld-linux-x64.tar.gz"><code>dfhld-linux-x64.tar.gz</code></a></td>
+            <td><span class="tag green">精简 CLI</span> <code>x86_64</code></td>
+            <td>12.0 MB</td>
+            <td>无桌面 x86 Linux 服务器、云主机、WSL2、systemd 后台代理</td>
+            <td>glibc ≥ 2.36；<strong>无需 root / 无 GTK 依赖 / 不开 TUN</strong></td>
+          </tr>
+          <tr>
+            <td><a class="pkg-dl-link" href="https://github.com/dongfanghulian/client/releases/latest/download/dfhld-linux-arm64.tar.gz"><code>dfhld-linux-arm64.tar.gz</code></a></td>
+            <td><span class="tag green">精简 CLI</span> <code>arm64</code></td>
+            <td>11.6 MB</td>
+            <td>树莓派无桌面版、甲骨文 ARM VPS、ARM 边缘服务器</td>
+            <td>glibc ≥ 2.36；<strong>无需 root / 无 GTK 依赖 / 不开 TUN</strong></td>
+          </tr>
+          <tr>
+            <td><a class="pkg-dl-link" href="https://github.com/dongfanghulian/client/releases/latest/download/dfhl-docker-amd64.zip"><code>dfhl-docker-amd64.zip</code></a></td>
+            <td><span class="tag red">Docker 版</span> <code>amd64</code></td>
+            <td>42.0 MB</td>
+            <td>x86 软路由（iStoreOS / OpenWrt / 爱快）、群晖/威联通/飞牛 x86、PVE</td>
+            <td><strong>不挑宿主机 glibc/musl</strong>；只要能跑 Docker，<code>--cap-drop ALL</code></td>
+          </tr>
+          <tr>
+            <td><a class="pkg-dl-link" href="https://github.com/dongfanghulian/client/releases/latest/download/dfhl-docker-arm64.zip"><code>dfhl-docker-arm64.zip</code></a></td>
+            <td><span class="tag red">Docker 版</span> <code>arm64</code></td>
+            <td>49.3 MB</td>
+            <td>ARM 软路由（R4S / R5S / R6S 刷 iStoreOS/OpenWrt）、ARM NAS、树莓派 Docker</td>
+            <td><strong>不挑宿主机 glibc/musl</strong>；只要能跑 Docker，<code>--cap-drop ALL</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout green">
+      <span class="callout-title">💡 一句话选型口诀</span>
+      有图形界面想点鼠标 → 选 <strong>桌面版</strong>（里面也附带了 <code>dfhld</code>）；纯命令行服务器且系统较新（Debian 12+ / Ubuntu 24.04+）→ 选 <strong>精简 CLI 版</strong>；软路由、NAS、OpenWrt、老系统（如 Ubuntu 20.04/22.04、Alpine、musl 系统）→ 直接选 <strong>Docker 版</strong>，容器自带完整 Debian 12 运行环境，零依赖烦恼！
+    </div>
+  </section>
+
+  <!-- Chapter 2 -->
+  <section class="chapter" id="arch">
+    <div class="chapter-head">
+      <span class="chapter-num">2</span>
+      <div>
+        <h2>第一步：1 秒核对您的 CPU 架构</h2>
+        <div class="chapter-sub">下错架构运行会直接报 <code>exec format error</code>，动手前先敲这一行命令</div>
+      </div>
+    </div>
+
+    <div class="code-box">
+      <div class="code-bar"><span>在设备终端或 SSH 中执行</span><button class="copy-btn" type="button">复制</button></div>
+      <pre><code>uname -m</code></pre>
+    </div>
+
+    <div class="figure">
+      <svg viewBox="0 0 880 205" width="880" height="205" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left Terminal -->
+        <rect x="20" y="16" width="405" height="172" rx="12" fill="#18181B" />
+        <circle cx="42" cy="34" r="5" fill="#EF4444" />
+        <circle cx="58" cy="34" r="5" fill="#F59E0B" />
+        <circle cx="74" cy="34" r="5" fill="#22C55E" />
+        <text x="95" y="38" fill="#A1A1AA" font-size="11.5" font-family="monospace">x86_64 设备输出示例</text>
+        <text x="36" y="72" fill="#4ADE80" font-size="13.5" font-family="monospace">$ uname -m</text>
+        <text x="36" y="96" fill="#FFFFFF" font-size="16" font-weight="700" font-family="monospace">x86_64</text>
+        <rect x="34" y="114" width="375" height="58" rx="8" fill="#27272A" />
+        <text x="48" y="136" fill="#93C5FD" font-size="12.5" font-weight="700">→ 请下载 x64 / amd64 版本</text>
+        <text x="48" y="158" fill="#D4D4D8" font-size="11.5">常见：Intel/AMD 电脑、N100/J4125 软路由、爱快、群晖 x86、PVE</text>
+
+        <!-- Right Terminal -->
+        <rect x="455" y="16" width="405" height="172" rx="12" fill="#18181B" />
+        <circle cx="477" cy="34" r="5" fill="#EF4444" />
+        <circle cx="493" cy="34" r="5" fill="#F59E0B" />
+        <circle cx="509" cy="34" r="5" fill="#22C55E" />
+        <text x="530" y="38" fill="#A1A1AA" font-size="11.5" font-family="monospace">ARM64 设备输出示例</text>
+        <text x="471" y="72" fill="#4ADE80" font-size="13.5" font-family="monospace">$ uname -m</text>
+        <text x="471" y="96" fill="#FFFFFF" font-size="16" font-weight="700" font-family="monospace">aarch64</text>
+        <rect x="469" y="114" width="375" height="58" rx="8" fill="#27272A" />
+        <text x="483" y="136" fill="#FF8E9D" font-size="12.5" font-weight="700">→ 请下载 arm64 版本</text>
+        <text x="483" y="158" fill="#D4D4D8" font-size="11.5">常见：树莓派 4B/5、R4S/R5S/R6S、香橙派、ARM NAS、甲骨文 ARM</text>
+      </svg>
+      <div class="figure-caption">图 2：<code>uname -m</code> 输出结果与安装包架构的对应关系</div>
+    </div>
+  </section>
+
+  <!-- Chapter 3: GUI -->
+  <section class="chapter" id="gui">
+    <div class="chapter-head">
+      <span class="chapter-num">3</span>
+      <div>
+        <h2>Linux 桌面图形版（GUI）使用教程</h2>
+        <div class="chapter-sub">对应安装包：<code>dfhl-linux-x64.tar.gz</code> / <code>dfhl-linux-arm64.tar.gz</code>（已内置 <code>dfhld</code>）</div>
+      </div>
+    </div>
+
+    <h3>步骤 1：解压并启动</h3>
+    <p>解压到任意独立目录（保留内部 <code>lib/</code>、<code>data/</code>、<code>licenses/</code> 完整结构），先用普通用户终端验一下内核，再启动图形客户端：</p>
+    <div class="code-box">
+      <div class="code-bar"><span>普通用户终端执行（以 x64 为例，ARM64 换为 arm64 文件名）</span><button class="copy-btn" type="button">复制</button></div>
+      <pre><code>mkdir -p ~/dfhl-gui && tar -xzf dfhl-linux-x64.tar.gz -C ~/dfhl-gui
+cd ~/dfhl-gui
+./tiger-rx2-host --version   # 看到 ABI 1, 26 TCP+UDP profiles 即正常
+./tiger                      # 打开图形客户端</code></pre>
+    </div>
+
+    <h3>步骤 2：三种代理接管方式怎么选？</h3>
+    <div class="figure">
+      <svg viewBox="0 0 900 225" width="900" height="225" xmlns="http://www.w3.org/2000/svg">
+        <!-- Card 1 -->
+        <rect x="16" y="14" width="276" height="196" rx="14" fill="#FFFFFF" stroke="#22A04F" stroke-width="1.8" />
+        <rect x="16" y="14" width="276" height="36" rx="14" fill="#E4F5EE" />
+        <text x="154" y="37" text-anchor="middle" fill="#1A6E4E" font-size="13.5" font-weight="700">方式 A：原生系统代理（推荐首选）</text>
+        <text x="32" y="72" fill="#1C1C1E" font-size="12.5" font-weight="700">支持桌面：GNOME / Unity / KDE Plasma 5 &amp; 6</text>
+        <text x="32" y="96" fill="#5F5E5A" font-size="12">• 免 root、免装系统服务、一键即连</text>
+        <text x="32" y="116" fill="#5F5E5A" font-size="12">• 覆盖 Chrome/Firefox/Telegram/Electron</text>
+        <text x="32" y="136" fill="#5F5E5A" font-size="12">• 自动记录原设置，断开无痕还原</text>
+        <text x="32" y="156" fill="#5F5E5A" font-size="12">• KDE 自动写 kioslaverc 并发 D-Bus 重载</text>
+        <rect x="32" y="172" width="244" height="24" rx="6" fill="#E4F5EE" />
+        <text x="154" y="188" text-anchor="middle" fill="#1A6E4E" font-size="11.5" font-weight="600">默认关闭「TUN 全局接管」即可使用</text>
+
+        <!-- Card 2 -->
+        <rect x="312" y="14" width="276" height="196" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+        <rect x="312" y="14" width="276" height="36" rx="14" fill="#EAF2FF" />
+        <text x="450" y="37" text-anchor="middle" fill="#1D4ED8" font-size="13.5" font-weight="700">方式 B：PAC 自动分流模式</text>
+        <text x="328" y="72" fill="#1C1C1E" font-size="12.5" font-weight="700">支持桌面：GNOME / Unity / KDE Plasma 5 &amp; 6</text>
+        <text x="328" y="96" fill="#5F5E5A" font-size="12">• 客户端托管本地 proxy.pac 分流脚本</text>
+        <text x="328" y="116" fill="#5F5E5A" font-size="12">• 浏览器直连流量不经过本地代理端口</text>
+        <text x="328" y="136" fill="#5F5E5A" font-size="12">• 适合对公司内网网页零干扰的场景</text>
+        <text x="328" y="156" fill="#5F5E5A" font-size="12">• 仅对支持 PAC 的浏览器与应用生效</text>
+        <rect x="328" y="172" width="244" height="24" rx="6" fill="#EAF2FF" />
+        <text x="450" y="188" text-anchor="middle" fill="#1D4ED8" font-size="11.5" font-weight="600">在「规则」页打开 PAC 模式开关</text>
+
+        <!-- Card 3 -->
+        <rect x="608" y="14" width="276" height="196" rx="14" fill="#FFFFFF" stroke="#C8102E" stroke-width="1.8" />
+        <rect x="608" y="14" width="276" height="36" rx="14" fill="#FCEBEB" />
+        <text x="746" y="37" text-anchor="middle" fill="#C8102E" font-size="13.5" font-weight="700">方式 C：系统 TUN 全局接管</text>
+        <text x="624" y="72" fill="#1C1C1E" font-size="12.5" font-weight="700">支持桌面：全部桌面（含 XFCE / i3 / Hyprland）</text>
+        <text x="624" y="96" fill="#5F5E5A" font-size="12">• 虚拟网卡接管整机全部 TCP / UDP 流量</text>
+        <text x="624" y="116" fill="#5F5E5A" font-size="12">• 游戏、Docker、命令行工具无需手填代理</text>
+        <text x="624" y="136" fill="#5F5E5A" font-size="12">• 首次执行 install-tun.sh，连接时 polkit 授权</text>
+        <text x="624" y="156" fill="#5F5E5A" font-size="12">• 禁用 IPv6 的系统自动降级纯 IPv4 稳定运行</text>
+        <rect x="624" y="172" width="244" height="24" rx="6" fill="#FCEBEB" />
+        <text x="746" y="188" text-anchor="middle" fill="#C8102E" font-size="11.5" font-weight="600">先 sudo bash ./install-tun.sh 再开 TUN</text>
+      </svg>
+      <div class="figure-caption">图 3：Linux 桌面端三种代理接管模式对比（v1.8.3 新增 KDE Plasma 5 &amp; 6 原生代理支持）</div>
+    </div>
+
+    <h3>步骤 3：启用系统 TUN 全局接管（可选）</h3>
+    <p>如果您使用 <strong>XFCE / i3 / Sway / Hyprland</strong>，或希望游戏与终端工具全部自动走代理，请确认系统已启用 <code>systemd-resolved</code>，然后在客户端解压目录执行一次安装：</p>
+    <div class="code-box">
+      <div class="code-bar"><span>仅首次使用或升级新版本后执行一次</span><button class="copy-btn" type="button">复制</button></div>
+      <pre><code>systemctl is-active systemd-resolved
+sudo bash ./install-tun.sh</code></pre>
+    </div>
+    <p>安装完毕后在客户端「规则」页打开 <strong>TUN 全局接管</strong>，点击连接时会弹出系统管理员授权窗（polkit）。断开连接或退出软件后，虚拟网卡 <code>rx2tiger0</code> 与路由表会自动清理干净。</p>
+
+    <div class="cards-3">
+      <div class="mini-card">
+        <h4>⭐ 1.8.3 桌面端亮点</h4>
+        <p>内置节点收藏置顶、屏蔽代理 QUIC (UDP 443)、IPv6 开关、实时活跃连接监控页与完整连接日志模糊搜索，功能与 Windows 端完全一致。</p>
+      </div>
+      <div class="mini-card">
+        <h4>🔁 升级覆盖提醒</h4>
+        <p>升级新版本桌面包前，若正在使用 TUN 模式，请先点击断开再运行新版目录里的 <code>sudo bash ./install-tun.sh</code> 同步系统宿主与 SDK。</p>
+      </div>
+      <div class="mini-card">
+        <h4>⌨️ 桌面包内置 dfhld</h4>
+        <p>桌面包同目录已包含 <code>./dfhld</code>，想临时在终端切命令行使用也无需重新下载。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 4: CLI -->
+  <section class="chapter" id="cli">
+    <div class="chapter-head">
+      <span class="chapter-num">4</span>
+      <div>
+        <h2>Linux 精简命令行版（<code>dfhld</code>）使用教程</h2>
+        <div class="chapter-sub">对应安装包：<code>dfhld-linux-x64.tar.gz</code> / <code>dfhld-linux-arm64.tar.gz</code>（约 12 MB，零图形库依赖，无需 root）</div>
+      </div>
+    </div>
+
+    <h3>方式 A：交互式中文菜单（零门槛推荐）</h3>
+    <p>解压后在终端里直接运行 <code>./dfhld</code>（不带任何参数）即可进入中文交互菜单，按数字 1–9 即可完成节点测速连接、编辑分流规则、查看日志与开机自启，<strong>按 0 退出菜单后代理仍会在后台保持运行</strong>：</p>
+    <div class="code-box">
+      <div class="code-bar"><span>解压并进入交互菜单</span><button class="copy-btn" type="button">复制</button></div>
+      <pre><code>mkdir -p ~/dfhld && tar -xzf dfhld-linux-x64.tar.gz -C ~/dfhld
+cd ~/dfhld
+./dfhld login     # 首次登录（输入邮箱密码，凭据 600 权限保存在 ./dfhl/）
+./dfhld           # 直接进入交互菜单！</code></pre>
+    </div>
+
+    <div class="figure">
+      <svg viewBox="0 0 820 278" width="820" height="278" xmlns="http://www.w3.org/2000/svg">
+        <rect x="16" y="10" width="788" height="258" rx="14" fill="#18181B" />
+        <circle cx="40" cy="30" r="5.5" fill="#EF4444" />
+        <circle cx="58" cy="30" r="5.5" fill="#F59E0B" />
+        <circle cx="76" cy="30" r="5.5" fill="#22C55E" />
+        <text x="102" y="34" fill="#A1A1AA" font-size="12" font-family="monospace">ssh user@linux-server:~/dfhld — ./dfhld</text>
+        <line x1="16" y1="46" x2="804" y2="46" stroke="#27272A" />
+
+        <text x="38" y="72" fill="#FFFFFF" font-size="14" font-weight="700" font-family="monospace">东方互联</text>
+        <text x="772" y="72" text-anchor="end" fill="#A1A1AA" font-size="12.5" font-family="monospace">dfhld 1.8.3</text>
+        <line x1="38" y1="82" x2="774" y2="82" stroke="#3F3F46" />
+        <text x="38" y="103" fill="#4ADE80" font-size="13" font-family="monospace">● 已连接  </text>
+        <text x="115" y="103" fill="#FFFFFF" font-size="13" font-weight="700" font-family="monospace">日本 91 高速流媒体 DF2 · V</text>
+        <text x="370" y="103" fill="#38BDF8" font-size="12.5" font-family="monospace">vless · 42ms · 02:18:09</text>
+        <text x="54" y="122" fill="#A1A1AA" font-size="12" font-family="monospace">本地 127.0.0.1:10808  · rules  · 入口 私有 DNS</text>
+
+        <text x="38" y="150" fill="#71717A" font-size="11.5" font-family="monospace">连接</text>
+        <text x="52" y="169" fill="#60A5FA" font-size="12.5" font-family="monospace">1</text>
+        <text x="74" y="169" fill="#F4F4F5" font-size="12.5" font-family="monospace">切换节点（按地区分组 + 实时测速）</text>
+        <text x="772" y="169" text-anchor="end" fill="#A1A1AA" font-size="12" font-family="monospace">49 个可用</text>
+
+        <text x="52" y="189" fill="#60A5FA" font-size="12.5" font-family="monospace">2</text>
+        <text x="74" y="189" fill="#F4F4F5" font-size="12.5" font-family="monospace">断开</text>
+        <text x="320" y="189" fill="#60A5FA" font-size="12.5" font-family="monospace">3</text>
+        <text x="342" y="189" fill="#F4F4F5" font-size="12.5" font-family="monospace">状态详情</text>
+        <text x="772" y="189" text-anchor="end" fill="#A1A1AA" font-size="12" font-family="monospace">内存 46 MB</text>
+
+        <text x="52" y="210" fill="#60A5FA" font-size="12.5" font-family="monospace">4</text>
+        <text x="74" y="210" fill="#F4F4F5" font-size="12.5" font-family="monospace">分流规则（编辑后自动校验）</text>
+        <text x="320" y="210" fill="#60A5FA" font-size="12.5" font-family="monospace">5</text>
+        <text x="342" y="210" fill="#F4F4F5" font-size="12.5" font-family="monospace">实时日志 / 导出</text>
+        <text x="540" y="210" fill="#60A5FA" font-size="12.5" font-family="monospace">6</text>
+        <text x="562" y="210" fill="#F4F4F5" font-size="12.5" font-family="monospace">账号与订阅</text>
+
+        <text x="52" y="231" fill="#60A5FA" font-size="12.5" font-family="monospace">7</text>
+        <text x="74" y="231" fill="#F4F4F5" font-size="12.5" font-family="monospace">设置与开机自启</text>
+        <text x="320" y="231" fill="#60A5FA" font-size="12.5" font-family="monospace">8</text>
+        <text x="342" y="231" fill="#F4F4F5" font-size="12.5" font-family="monospace">网络修复 (doctor)</text>
+        <text x="540" y="231" fill="#60A5FA" font-size="12.5" font-family="monospace">0</text>
+        <text x="562" y="231" fill="#A1A1AA" font-size="12.5" font-family="monospace">退出菜单（保持连接）</text>
+
+        <text x="38" y="255" fill="#4ADE80" font-size="12.5" font-family="monospace">▸ _</text>
+      </svg>
+      <div class="figure-caption">图 4：终端中直接运行 <code>./dfhld</code> 后的交互式中文菜单实景</div>
+    </div>
+
+    <h3>方式 B：常用子命令速查（脚本 / 运维使用）</h3>
+    <div class="code-box">
+      <div class="code-bar"><span>dfhld 完整常用命令清单</span><button class="copy-btn" type="button">复制</button></div>
+      <pre><code>./dfhld nodes                             # 更新订阅并列出所有节点及 ID
+./dfhld account                           # 查看账号到期时间与剩余流量
+./dfhld up                                # 前台启动（默认监听 127.0.0.1:10808）
+./dfhld up --node 646 --lan               # 指定节点 ID，并监听 0.0.0.0:10808 允许局域网连接
+./dfhld up --listen 0.0.0.0:10808 --block-quic --no-ipv6   # 屏蔽代理 QUIC 且仅走 IPv4
+./dfhld up --mode global --log-level debug                 # 全局代理 + 输出逐条分流日志
+./dfhld status                            # 查看运行状态（JSON，就绪退出码为 0）
+./dfhld connections                       # 查看当前实时活跃连接与上下行字节数
+./dfhld logs -n 200                       # 查看最近 200 行日志
+./dfhld logs -f                           # 实时跟随日志输出
+./dfhld down                              # 优雅停止后台运行中的 dfhld
+./dfhld doctor                            # 全面自检：校验 SDK、清理残留宿主与过期状态、查规则语法</code></pre>
+    </div>
+
+    <p>验证代理已就绪（支持同一端口同时走 SOCKS5 和 HTTP）：</p>
+    <div class="code-box">
+      <div class="code-bar"><span>验证代理连通与出口 IP</span><button class="copy-btn" type="button">复制</button></div>
+      <pre><code>curl -x socks5h://127.0.0.1:10808 https://api.ipify.org
+curl -x http://127.0.0.1:10808 https://api.ipify.org</code></pre>
+    </div>
+
+    <h3>方式 C：服务器开机自启（systemd）</h3>
+    <p>普通用户一键开启用户级自启：执行 <code>./dfhld autostart enable</code>（如需未登录也启动，再跑一次 <code>loginctl enable-linger $USER</code>）。</p>
+    <p>若希望以系统级服务部署到 <code>/opt/dfhl</code> 并使用环境变量注入凭据（不写 <code>credentials.json</code>）：</p>
+    <div class="code-box">
+      <div class="code-bar"><span>系统级 systemd 部署示例</span><button class="copy-btn" type="button">复制</button></div>
+      <pre><code>sudo install -d -m 755 /opt/dfhl/lib /opt/dfhl/licenses /etc/dfhl
+sudo install -m 755 dfhld tiger-rx2-host /opt/dfhl/
+sudo install -m 644 lib/librx2_client_ffi.so /opt/dfhl/lib/
+sudo cp -R licenses/rx2app /opt/dfhl/licenses/
+sudo useradd -r -s /usr/sbin/nologin dfhl || true
+# 创建 /etc/dfhl/env（权限 600）写入 DFHL_EMAIL=... 与 DFHL_PASSWORD=...
+sudo cp dfhld.service /etc/systemd/system/
+sudo systemctl daemon-reload &amp;&amp; sudo systemctl enable --now dfhld
+journalctl -u dfhld -f</code></pre>
+    </div>
+
+    <div class="callout amber">
+      <span class="callout-title">⚠️ 升级命令行版时别丢配置</span>
+      便携解压使用时，登录态、<code>config.yaml</code> 和自定义规则默认放在与 <code>dfhld</code> 同目录的 <code>./dfhl/</code> 下。升级新版本时请直接解压覆盖到原目录，或把旧目录的 <code>dfhl/</code> 整个拷进新目录。
+    </div>
+  </section>
+
+  <!-- Chapter 5: Docker -->
+  <section class="chapter" id="docker">
+    <div class="chapter-head">
+      <span class="chapter-num">5</span>
+      <div>
+        <h2>软路由 / NAS Docker 版使用教程（支持 amd64 与 arm64）</h2>
+        <div class="chapter-sub">对应安装包：<code>dfhl-docker-amd64.zip</code> / <code>dfhl-docker-arm64.zip</code></div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <span class="callout-title">📌 先说清楚它是什么、不是什么</span>
+      <strong>它是</strong>：运行在软路由 / NAS 上的局域网 <strong>SOCKS5 + HTTP 混合代理服务器</strong>（零特权、免折腾内核依赖）。<br />
+      <strong>它不是</strong>：全屋透明代理（手机连上 Wi-Fi 什么都不填不能自动走代理）。需要在手机/电脑/电视里填入软路由代理地址（如 <code>192.168.1.1:10808</code>），或在路由器上配合自己的转发规则使用。
+    </div>
+
+    <div class="figure">
+      <svg viewBox="0 0 900 250" width="900" height="250" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+          </marker>
+          <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#C8102E" />
+          </marker>
+          <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#22A04F" />
+          </marker>
+        </defs>
+
+        <!-- Left LAN Devices -->
+        <rect x="16" y="22" width="188" height="54" rx="10" fill="#FFFFFF" stroke="#DFDFDA" stroke-width="1.5" />
+        <text x="110" y="45" text-anchor="middle" fill="#1C1C1E" font-size="13" font-weight="700">💻 电脑 / 手机 / 电视</text>
+        <text x="110" y="64" text-anchor="middle" fill="#7C7C82" font-size="11">填代理 192.168.1.1:10808</text>
+
+        <rect x="16" y="96" width="188" height="54" rx="10" fill="#FFFFFF" stroke="#DFDFDA" stroke-width="1.5" />
+        <text x="110" y="119" text-anchor="middle" fill="#1C1C1E" font-size="13" font-weight="700">🐳 同机其他容器</text>
+        <text x="110" y="138" text-anchor="middle" fill="#7C7C82" font-size="11">HTTP_PROXY=…:10808</text>
+
+        <rect x="16" y="170" width="188" height="54" rx="10" fill="#FFFFFF" stroke="#DFDFDA" stroke-width="1.5" />
+        <text x="110" y="193" text-anchor="middle" fill="#1C1C1E" font-size="13" font-weight="700">🎮 游戏机 / 下载器</text>
+        <text x="110" y="212" text-anchor="middle" fill="#7C7C82" font-size="11">SOCKS5 / HTTP 均可</text>
+
+        <!-- Arrows into Router -->
+        <path d="M 204 49 L 266 105" stroke="#64748B" stroke-width="1.6" marker-end="url(#arr2)" />
+        <path d="M 204 123 L 266 123" stroke="#64748B" stroke-width="1.6" marker-end="url(#arr2)" />
+        <path d="M 204 197 L 266 142" stroke="#64748B" stroke-width="1.6" marker-end="url(#arr2)" />
+
+        <!-- Center Router Container -->
+        <rect x="272" y="18" width="332" height="212" rx="16" fill="#FFFFFF" stroke="#C8102E" stroke-width="2" />
+        <rect x="272" y="18" width="332" height="38" rx="16" fill="#FCEBEB" />
+        <text x="438" y="42" text-anchor="middle" fill="#C8102E" font-size="13.5" font-weight="700">软路由 / NAS · dfhl:latest 容器</text>
+        <text x="438" y="75" text-anchor="middle" fill="#1C1C1E" font-size="12.5" font-weight="700">监听 0.0.0.0:10808（SOCKS5 + HTTP）</text>
+        <rect x="292" y="88" width="292" height="44" rx="8" fill="#F7F7F5" stroke="#ECECE8" />
+        <text x="438" y="106" text-anchor="middle" fill="#1A6E4E" font-size="11.5" font-weight="700">--network host + --cap-drop ALL（零特权）</text>
+        <text x="438" y="123" text-anchor="middle" fill="#5F5E5A" font-size="11">实时监听宿主机路由，PPPoE 重拨自动清半开连接</text>
+        <rect x="292" y="142" width="292" height="72" rx="8" fill="#F7F7F5" stroke="#ECECE8" />
+        <text x="438" y="162" text-anchor="middle" fill="#1C1C1E" font-size="12" font-weight="700">Rx2APP 智能分流引擎（Debian 12 内核）</text>
+        <text x="438" y="181" text-anchor="middle" fill="#5F5E5A" font-size="11">• 凭据环境变量纯内存驻留不落盘</text>
+        <text x="438" y="198" text-anchor="middle" fill="#5F5E5A" font-size="11">• 挂卷 /data 持久化规则、日志与缓存</text>
+
+        <!-- Right Exits -->
+        <path d="M 604 86 L 672 64" stroke="#C8102E" stroke-width="2" marker-end="url(#arrRed)" />
+        <path d="M 604 162 L 672 184" stroke="#22A04F" stroke-width="2" marker-end="url(#arrGreen)" />
+
+        <rect x="680" y="28" width="204" height="74" rx="12" fill="#FCEBEB" stroke="#C8102E" stroke-width="1.5" />
+        <text x="782" y="54" text-anchor="middle" fill="#C8102E" font-size="13.5" font-weight="700">🌐 海外流量 → 节点隧道</text>
+        <text x="782" y="74" text-anchor="middle" fill="#48484A" font-size="11.5">VLESS / AnyTLS / Apollo / HY2</text>
+        <text x="782" y="90" text-anchor="middle" fill="#48484A" font-size="11">入口遇阻自动热换 IP 免重启</text>
+
+        <rect x="680" y="146" width="204" height="74" rx="12" fill="#E4F5EE" stroke="#22A04F" stroke-width="1.5" />
+        <text x="782" y="172" text-anchor="middle" fill="#1A6E4E" font-size="13.5" font-weight="700">🏠 国内 &amp; 内网 → 直连</text>
+        <text x="782" y="192" text-anchor="middle" fill="#48484A" font-size="11.5">内置地理规则 + 订阅规则</text>
+        <text x="782" y="208" text-anchor="middle" fill="#48484A" font-size="11">低延迟不消耗套餐流量</text>
+      </svg>
+      <div class="figure-caption">图 5：软路由 / NAS Docker 版局域网共享代理拓扑与双路分流示意图</div>
+    </div>
+
+    <h3>4 步完成部署</h3>
+    <p><strong>第 1 步：在电脑上先解压下载好的 zip</strong>，把里面的 <code>dfhl-docker-amd64.tar.gz</code>（或 <code>arm64</code> 版）上传到软路由/NAS 的<strong>大容量磁盘目录</strong>（例如 <code>/mnt/sda1</code>，别放几百 MB 的系统分区）。注意：<strong>不要再解压这个 <code>.tar.gz</code></strong>。</p>
+
+    <p><strong>第 2 步：导入镜像并确认架构一致</strong></p>
+    <div class="code-box">
+      <div class="code-bar"><span>x86_64 导入 amd64；ARM64 换为 dfhl-docker-arm64.tar.gz</span><button class="copy-btn" type="button">复制</button></div>
+      <pre><code>docker load -i dfhl-docker-amd64.tar.gz
+docker image inspect dfhl:latest --format '{{.Architecture}}'   # 应输出 amd64 或 arm64</code></pre>
+    </div>
+
+    <p><strong>第 3 步：启动容器（二选一：docker run 或 docker compose）</strong></p>
+    <div class="code-box">
+      <div class="code-bar"><span>方式一：docker run 一键启动</span><button class="copy-btn" type="button">复制</button></div>
+      <pre><code>docker run -d --name dfhl \
+  --restart unless-stopped \
+  --network host \
+  --cap-drop ALL \
+  -e DFHL_EMAIL='你的邮箱' \
+  -e DFHL_PASSWORD='你的密码' \
+  -e TZ=Asia/Shanghai \
+  -v /mnt/sda1/dfhl-data:/data \
+  dfhl:latest up --listen 0.0.0.0:10808</code></pre>
+    </div>
+
+    <div class="code-box">
+      <div class="code-bar"><span>方式二：使用随包附带的 docker/docker-compose.yml</span><button class="copy-btn" type="button">复制</button></div>
+      <pre><code># 修改 docker/docker-compose.yml 中的 DFHL_EMAIL 与 DFHL_PASSWORD 后执行：
+docker compose up -d     # OpenWrt / 老版系统可用 docker-compose up -d
+docker compose logs -f</code></pre>
+    </div>
+
+    <p><strong>第 4 步：验证健康状态与出口连通</strong></p>
+    <div class="code-box">
+      <div class="code-bar"><span>验收命令</span><button class="copy-btn" type="button">复制</button></div>
+      <pre><code>docker ps                                                      # STATUS 变为 healthy 即就绪
+docker logs dfhl | tail -20                                    # 看到「Rx2APP 本地代理已就绪：0.0.0.0:10808」
+curl -x socks5h://127.0.0.1:10808 https://api.ipify.org        # 返回节点出口 IP
+docker exec dfhl /opt/dfhl/dfhld connections                   # 查看实时活跃连接</code></pre>
+    </div>
+
+    <h3>为什么必须选 <code>--network host</code> 且 <code>--cap-drop ALL</code>？</h3>
+    <div class="cards-3">
+      <div class="mini-card">
+        <h4>📡 局域网直达免转发</h4>
+        <p>host 模式下 <code>0.0.0.0:10808</code> 直接监听在软路由本机，局域网设备直接填写软路由 IP 即可连上。</p>
+      </div>
+      <div class="mini-card">
+        <h4>🔄 断网重拨自动恢复</h4>
+        <p><code>dfhld</code> 实时读取宿主机 <code>/proc/net/route</code>，宽带 PPPoE 重拨或换 WAN 口后秒清半开死连接；bridge 模式看不到宿主路由表，该保护会失效。</p>
+      </div>
+      <div class="mini-card">
+        <h4>🛡️ 零特权高安全</h4>
+        <p>不开 TUN、不改宿主机防火墙，完全不需要 <code>--privileged</code> 或 <code>NET_ADMIN</code>，且环境变量凭据仅驻留内存不落盘。</p>
+      </div>
+    </div>
+
+    <h3>全套可选环境变量（图形 Docker 面板直接填，不用改启动命令）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>环境变量</th><th>默认值</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>DFHL_EMAIL</code> / <code>DFHL_PASSWORD</code></td><td>必填</td><td>账号邮箱与密码，纯内存登录不写盘</td></tr>
+          <tr><td><code>DFHL_NODE</code></td><td>自动首节点</td><td>指定节点 ID（用 <code>docker exec dfhl /opt/dfhl/dfhld nodes</code> 查）或唯一名称片段</td></tr>
+          <tr><td><code>DFHL_MODE</code></td><td><code>rules</code></td><td><code>rules</code>（国内直连其余走代理）或 <code>global</code>（全局代理）</td></tr>
+          <tr><td><code>DFHL_FINAL</code></td><td><code>proxy</code></td><td>未命中规则的流量兜底：<code>proxy</code> 或 <code>direct</code></td></tr>
+          <tr><td><code>DFHL_BLOCK_QUIC</code></td><td><code>false</code></td><td>设为 <code>true</code> 屏蔽代理 QUIC (UDP 443)，避免弱网视频白屏</td></tr>
+          <tr><td><code>DFHL_IPV6</code></td><td><code>true</code></td><td>设为 <code>false</code> 仅走 IPv4</td></tr>
+          <tr><td><code>DFHL_LOG_LEVEL</code></td><td><code>info</code></td><td>设为 <code>debug</code> 输出逐条分流连接日志便于排查</td></tr>
+          <tr><td><code>TZ</code></td><td><code>Asia/Shanghai</code></td><td>日志本地时区</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>各软路由 / NAS 平台操作要点</h3>
+    <div class="tabs" id="platformTabs">
+      <button type="button" class="tab-btn active" data-tab="istore">iStoreOS / OpenWrt</button>
+      <button type="button" class="tab-btn" data-tab="ikuai">爱快 iKuai</button>
+      <button type="button" class="tab-btn" data-tab="nas">群晖 / 威联通 / 飞牛 NAS</button>
+      <button type="button" class="tab-btn" data-tab="client">局域网设备如何填代理</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-istore">
+      <p><strong>x86_64 软路由</strong>下 <code>amd64</code> 版；<strong>R4S / R5S / R6S 等 ARM 软路由</strong>下 <code>arm64</code> 版。</p>
+      <p>在 iStore 应用商店装好 Docker（记得把 Docker 存储目录设到大容量硬盘/U 盘），SSH 上去执行上面的 <code>docker load</code> 与 <code>docker run</code> 即可；也可以在网页「Docker → 容器 → 添加」中选网络模式为 <strong>host</strong>，填入环境变量并把硬盘目录挂载到容器的 <code>/data</code>。</p>
+    </div>
+    <div class="tab-panel" id="tab-ikuai">
+      <p>爱快仅支持 <strong>x86_64</strong>，请下载 <code>dfhl-docker-amd64.zip</code>。</p>
+      <p>先在「系统设置 → 磁盘管理」中给 Docker 划出独立存储分区；再进入「高级应用 → Docker → 镜像管理」上传 <code>dfhl-docker-amd64.tar.gz</code>；新建容器时网络选 <strong>host</strong>，环境变量填入 <code>DFHL_EMAIL</code>、<code>DFHL_PASSWORD</code>、<code>TZ</code>，挂载目录映射到 <code>/data</code>。</p>
+    </div>
+    <div class="tab-panel" id="tab-nas">
+      <p>Intel/AMD 机型下 <code>amd64</code> 版，ARM 处理器机型下 <code>arm64</code> 版。</p>
+      <p>打开 Container Manager（或 Docker 套件）→ 映像 → 从本地文件导入 <code>.tar.gz</code> → 新建容器：网络勾选「使用与 Docker Host 相同的网络」，环境变量添加 <code>DFHL_EMAIL</code> / <code>DFHL_PASSWORD</code> / <code>TZ</code>，存储空间把任意共享文件夹挂载到 <code>/data</code>，自动重启勾选「总是 / unless-stopped」。</p>
+    </div>
+    <div class="tab-panel" id="tab-client">
+      <p>假设您的软路由 / NAS 局域网 IP 是 <code>192.168.1.1</code>，端口为 <code>10808</code>：</p>
+      <ul>
+        <li><strong>Windows</strong>：设置 → 网络和 Internet → 代理 → 手动设置代理，填入 <code>192.168.1.1</code>，端口 <code>10808</code></li>
+        <li><strong>macOS</strong>：系统设置 → 网络 → 详细信息 → 代理 → 勾选网页代理 (HTTP/HTTPS) 或 SOCKS 代理，填 <code>192.168.1.1:10808</code></li>
+        <li><strong>iPhone / Android</strong>：Wi-Fi 详情 → 配置代理 → 手动，服务器 <code>192.168.1.1</code>，端口 <code>10808</code></li>
+        <li><strong>同机其他 Docker 容器</strong>：给它们加环境变量 <code>HTTP_PROXY=http://192.168.1.1:10808</code>、<code>HTTPS_PROXY=http://192.168.1.1:10808</code>、<code>NO_PROXY=localhost,127.0.0.1,192.168.0.0/16</code></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Chapter 6: Rules -->
+  <section class="chapter" id="rules">
+    <div class="chapter-head">
+      <span class="chapter-num">6</span>
+      <div>
+        <h2>自定义分流规则详解（CLI 与 Docker 通用）</h2>
+        <div class="chapter-sub">首次运行自动生成模板文件，纯文本一行一条，改完重启即可生效</div>
+      </div>
+    </div>
+
+    <div class="figure">
+      <svg viewBox="0 0 880 140" width="880" height="140" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="28" width="110" height="76" rx="10" fill="#FCEBEB" stroke="#C8102E" stroke-width="1.5" />
+        <text x="69" y="57" text-anchor="middle" fill="#C8102E" font-size="12.5" font-weight="700">1. block.txt</text>
+        <text x="69" y="78" text-anchor="middle" fill="#48484A" font-size="11">直接屏蔽拒绝</text>
+        <text x="69" y="94" text-anchor="middle" fill="#7C7C82" font-size="10.5">最高优先级</text>
+
+        <text x="133" y="71" fill="#8A8A8E" font-size="16" font-weight="700">&gt;</text>
+
+        <rect x="146" y="28" width="118" height="76" rx="10" fill="#EAF2FF" stroke="#2563EB" stroke-width="1.5" />
+        <text x="205" y="57" text-anchor="middle" fill="#1D4ED8" font-size="12.5" font-weight="700">2. apps.yaml</text>
+        <text x="205" y="78" text-anchor="middle" fill="#48484A" font-size="11">域名组指定节点</text>
+        <text x="205" y="94" text-anchor="middle" fill="#7C7C82" font-size="10.5">如流媒体专走某线</text>
+
+        <text x="273" y="71" fill="#8A8A8E" font-size="16" font-weight="700">&gt;</text>
+
+        <rect x="286" y="28" width="116" height="76" rx="10" fill="#FCEBEB" stroke="#C8102E" stroke-width="1.2" />
+        <text x="344" y="57" text-anchor="middle" fill="#C8102E" font-size="12.5" font-weight="700">3. proxy.txt</text>
+        <text x="344" y="78" text-anchor="middle" fill="#48484A" font-size="11">强制走主节点</text>
+        <text x="344" y="94" text-anchor="middle" fill="#7C7C82" font-size="10.5">覆盖内置直连</text>
+
+        <text x="411" y="71" fill="#8A8A8E" font-size="16" font-weight="700">&gt;</text>
+
+        <rect x="424" y="28" width="116" height="76" rx="10" fill="#E4F5EE" stroke="#22A04F" stroke-width="1.2" />
+        <text x="482" y="57" text-anchor="middle" fill="#1A6E4E" font-size="12.5" font-weight="700">4. direct.txt</text>
+        <text x="482" y="78" text-anchor="middle" fill="#48484A" font-size="11">强制本地直连</text>
+        <text x="482" y="94" text-anchor="middle" fill="#7C7C82" font-size="10.5">公司内网 / 特定站</text>
+
+        <text x="549" y="71" fill="#8A8A8E" font-size="16" font-weight="700">&gt;</text>
+
+        <rect x="562" y="28" width="142" height="76" rx="10" fill="#F7F7F5" stroke="#DFDFDA" stroke-width="1.5" />
+        <text x="633" y="57" text-anchor="middle" fill="#1C1C1E" font-size="12.5" font-weight="700">5. 订阅 + 内置地理</text>
+        <text x="633" y="78" text-anchor="middle" fill="#48484A" font-size="11">随宿主与订阅同步</text>
+        <text x="633" y="94" text-anchor="middle" fill="#7C7C82" font-size="10.5">国内直连 / 海外代理</text>
+
+        <text x="713" y="71" fill="#8A8A8E" font-size="16" font-weight="700">&gt;</text>
+
+        <rect x="726" y="28" width="140" height="76" rx="10" fill="#F7F7F5" stroke="#DFDFDA" stroke-width="1.5" />
+        <text x="796" y="57" text-anchor="middle" fill="#1C1C1E" font-size="12.5" font-weight="700">6. --final 兜底</text>
+        <text x="796" y="78" text-anchor="middle" fill="#48484A" font-size="11">默认走 proxy</text>
+        <text x="796" y="94" text-anchor="middle" fill="#7C7C82" font-size="10.5">未命中全部兜底</text>
+      </svg>
+      <div class="figure-caption">图 6：Rx2APP 规则引擎匹配优先级（从左到右首条命中即生效）</div>
+    </div>
+
+    <p>规则文件位于：CLI 版在 <code>./dfhl/rules/</code>（或 <code>~/.config/dfhl/rules/</code>），Docker 版在宿主机挂载目录的 <code>config/rules/</code> 下：</p>
+    <div class="code-box">
+      <div class="code-bar"><span>apps.yaml 示例：指定域名组走特定线路或直连</span><button class="copy-btn" type="button">复制</button></div>
+      <pre><code>- name: 流媒体专线
+  node: 646                 # 写节点 ID（dfhld nodes 查看）或唯一名称片段
+  domains:
+    - youtube.com
+    - googlevideo.com
+    - netflix.com
+- name: 家庭内网
+  node: direct
+  domains:
+    - 192.168.0.0/16
+    - nas.local</code></pre>
+    </div>
+    <p>在 <code>direct.txt</code> / <code>proxy.txt</code> / <code>block.txt</code> 中可直接写域名（自动匹配子域）、单个 IP（自动补 <code>/32</code>）、IP 段（如 <code>10.0.0.0/8</code>）或整条 URL（自动提取主机名），<code>#</code> 后面为注释。修改后执行 <code>docker restart dfhl</code> 或在 CLI 菜单里确认重载即生效。</p>
+  </section>
+
+  <!-- Chapter 7: FAQ -->
+  <section class="chapter" id="faq">
+    <div class="chapter-head">
+      <span class="chapter-num">7</span>
+      <div>
+        <h2>常见问题与秒查排障</h2>
+        <div class="chapter-sub">遇到问题先点开对应条目，95% 的常见情况都能在 1 分钟内定位</div>
+      </div>
+    </div>
+
+    <details class="faq" open>
+      <summary>1. 容器起不来，日志只有一行 <code>exec format error</code>？</summary>
+      <div class="faq-body">
+        下载错了 CPU 架构（比如把 <code>amd64</code> 导入到了 R4S/树莓派，或把 <code>arm64</code> 导入到了 x86 软路由）。执行 <code>uname -m</code> 核对后，先 <code>docker rmi dfhl:latest</code> 删掉旧镜像，换对架构的包重新 <code>docker load</code> 即可。
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>2. Docker 容器显示运行中，但局域网手机/电脑连不上 10808 端口？</summary>
+      <div class="faq-body">
+        请检查两处：① 启动命令必须带 <code>--listen 0.0.0.0:10808</code>（默认的 <code>127.0.0.1</code> 只允许本机连）；② 网络模式是否选了 <strong>host</strong>；③ 检查软路由/服务器本机防火墙（如 ufw / firewalld / OpenWrt 区域规则）是否放行局域网访问 10808 端口。
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>3. 软路由导入镜像时报 <code>no space left on device</code>？</summary>
+      <div class="faq-body">
+        软路由默认系统分区通常只有几百 MB，导入并解压镜像需要约 150 MB 空间。请在 iStoreOS / OpenWrt 的 Docker 设置中将数据根目录改到 U 盘或硬盘挂载点（如 <code>/mnt/sda1/docker</code>）；爱快需先在磁盘管理里给 Docker 分配独立分区。
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>4. 宽带 PPPoE 重拨，或者节点入口 IP 被屏蔽时，需要手动重启容器/客户端吗？</summary>
+      <div class="faq-body">
+        <strong>不需要手动重启。</strong> 1.8.3 已全线内置两大自愈机制：① 软路由/CLI 版内置 <code>RouteWatcher</code>，只要 Docker 使用了 <code>--network host</code>，检测到路由切换会自动通知宿主清理半开死连接并刷新入口；② 节点入口 IP 异常时，Rx2APP 宿主会在后台自动通过私有加密 DNS 获取新入口并热替换，直连及其他健康分流节点全程不受影响。
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>5. 桌面版在 KDE 或 XFCE 下怎么设置代理？</summary>
+      <div class="faq-body">
+        <strong>KDE Plasma 5 / 6</strong> 与 <strong>GNOME / Unity</strong> 在 1.8.3 均已原生支持系统代理和 PAC，直接点击连接即可自动写入并无痕还原。<strong>XFCE / i3 / Hyprland</strong> 等无统一系统代理设置的桌面，建议执行一次 <code>sudo bash ./install-tun.sh</code> 后开启「TUN 全局接管」，或在浏览器里手动填 <code>127.0.0.1:10808</code>。
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>6. 精简 CLI / 桌面版在 Ubuntu 20.04 等较老系统提示 <code>GLIBC_2.36 not found</code>？</summary>
+      <div class="faq-body">
+        裸机二进制基于 Debian 12 Bookworm（glibc 2.36）原生构建，原生适配 Debian 12/13、Ubuntu 24.04+、Fedora、Arch 等系统。如果您的机器停留在 Ubuntu 20.04/22.04、Debian 11、CentOS 7 或 OpenWrt musl，<strong>请直接使用我们的 Docker 版</strong>，容器内自带 Debian 12 运行环境，无需升级宿主机系统即可稳定运行。
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>7. 万能排障自检命令（分享日志前已自动脱敏，仍请留意隐藏账号）</summary>
+      <div class="faq-body">
+        <div class="code-box">
+          <div class="code-bar"><span>一键排障命令</span><button class="copy-btn" type="button">复制</button></div>
+          <pre><code># 命令行版 / 桌面版目录内：
+./dfhld version
+./dfhld doctor
+./dfhld status
+./dfhld logs -n 100
+
+# Docker 版：
+docker exec dfhl /opt/dfhl/dfhld version
+docker exec dfhl /opt/dfhl/dfhld doctor
+docker exec dfhl /opt/dfhl/dfhld status
+docker logs --tail 100 dfhl</code></pre>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    东方互联 · Linux 全版本使用教程（v1.8.3 · Rx2APP） · <a class="pkg-dl-link" href="https://github.com/dongfanghulian/client" target="_blank" rel="noopener">返回全平台客户端下载中心</a> · <a class="pkg-dl-link" href="https://github.com/dongfanghulian/client/releases" target="_blank" rel="noopener">查看历史版本归档</a>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    // 1. Theme toggle
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    toggleBtn.addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' ||
+        (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+
+    // 2. Interactive 6-package wizard
+    const releaseBase = 'https://github.com/dongfanghulian/client/releases/latest/download/';
+    const packages = {
+      'gui-x64': {
+        file: 'dfhl-linux-x64.tar.gz',
+        desc: 'Linux 桌面图形版（x86_64，约 30 MB）：支持 GNOME / Unity / KDE Plasma 5 & 6 原生系统代理、PAC 与系统 TUN 全局接管，内置 dfhld 命令行工具。',
+        href: '#gui',
+        cta: '查看桌面版安装步骤 →'
+      },
+      'gui-arm64': {
+        file: 'dfhl-linux-arm64.tar.gz',
+        desc: 'Linux 桌面图形版（ARM64，约 29 MB）：适配树莓派桌面版与 ARM Linux 桌面，原生支持 GNOME / KDE 系统代理与系统 TUN，内置 dfhld。',
+        href: '#gui',
+        cta: '查看桌面版安装步骤 →'
+      },
+      'cli-x64': {
+        file: 'dfhld-linux-x64.tar.gz',
+        desc: '精简命令行版（x86_64，约 12 MB）：零 GTK 依赖、免 root、自带中文交互菜单与 systemd 后台示例，适合 x86 Linux 服务器与 VPS。',
+        href: '#cli',
+        cta: '查看命令行版教程 →'
+      },
+      'cli-arm64': {
+        file: 'dfhld-linux-arm64.tar.gz',
+        desc: '精简命令行版（ARM64，约 12 MB）：零 GTK 依赖、免 root、自带中文交互菜单与断网自愈，适合无桌面树莓派与甲骨文 ARM 服务器。',
+        href: '#cli',
+        cta: '查看命令行版教程 →'
+      },
+      'docker-x64': {
+        file: 'dfhl-docker-amd64.zip',
+        desc: '软路由 / NAS Docker 版（amd64，约 42 MB）：内含 dfhl-docker-amd64.tar.gz 与 compose 模板，适配 x86 iStoreOS / OpenWrt / 爱快 / 群晖 / 威联通 / PVE。',
+        href: '#docker',
+        cta: '查看 Docker 部署步骤 →'
+      },
+      'docker-arm64': {
+        file: 'dfhl-docker-arm64.zip',
+        desc: '软路由 / NAS Docker 版（arm64，约 49 MB）：内含 dfhl-docker-arm64.tar.gz 与 compose 模板，适配 R4S / R5S / R6S / 树莓派 / ARM NAS，无视宿主机 musl。',
+        href: '#docker',
+        cta: '查看 Docker 部署步骤 →'
+      }
+    };
+
+    let curScene = 'gui';
+    let curArch = 'x64';
+    function renderWizard() {
+      const info = packages[curScene + '-' + curArch];
+      document.getElementById('recFile').textContent = info.file;
+      document.getElementById('recDesc').textContent = info.desc;
+      document.getElementById('recDownload').href = releaseBase + info.file;
+      const link = document.getElementById('recJump');
+      link.href = info.href;
+      link.textContent = info.cta;
+    }
+
+    document.querySelectorAll('#sceneGroup .opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#sceneGroup .opt-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        curScene = btn.dataset.scene;
+        renderWizard();
+      });
+    });
+    document.querySelectorAll('#archGroup .opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#archGroup .opt-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        curArch = btn.dataset.arch;
+        renderWizard();
+      });
+    });
+
+    // 3. Platform tabs
+    document.querySelectorAll('#platformTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#platformTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // 4. One-click copy buttons
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const code = btn.closest('.code-box').querySelector('pre code').innerText;
+        try {
+          await navigator.clipboard.writeText(code);
+        } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = code;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        const orig = btn.textContent;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1600);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
