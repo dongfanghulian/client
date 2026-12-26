@@ -43,9 +43,9 @@
 | `dfhl-linux-x64.tar.gz` | x86_64 (Intel/AMD) | 30.0 MB | [立即下载](https://github.com/dongfanghulian/client/releases/latest/download/dfhl-linux-x64.tar.gz) |
 | `dfhl-linux-arm64.tar.gz` | ARM64 (树莓派桌面等) | 29.3 MB | [立即下载](https://github.com/dongfanghulian/client/releases/latest/download/dfhl-linux-arm64.tar.gz) |
 
-### 2. Linux 精简命令行版（纯无头 `dfhld`）
+### 2. Linux 精简命令行版（纯无头 `dfhld`，原生支持 `--tun` 全局网卡接管）
 
-零 GTK 图形库依赖、免 root、体积仅约 12 MB，支持交互式中文菜单、systemd 常驻与断网自动恢复（要求 glibc ≥ 2.36）。
+零 GTK 图形库依赖、体积仅约 12 MB，默认免 root 端口代理；支持 **`sudo ./dfhld up --tun`** 一键接管全局网卡（自动启用 **SSH / 公网入站回包防失联**，并默认将 `22`/`3389`/`5900-5910`/`4000`/`9090`/`21115-21119` 等远程端口排除在全局之外，支持 `--bypass-port` / `--bypass-ip` 自定义扩展），内置交互式中文菜单与断网自愈（要求 glibc ≥ 2.36）。
 
 | 版本文件 | 架构 | 大小 | 永久最新版直链 |
 | :--- | :---: | :---: | :--- |

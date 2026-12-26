@@ -689,7 +689,7 @@
     </p>
     <div class="hero-badges">
       <span class="chip green">✓ GNOME / Unity / KDE Plasma 5 &amp; 6 原生系统代理</span>
-      <span class="chip blue">✓ 软路由断网重拨自动恢复</span>
+      <span class="chip blue">✓ 命令行原生 --tun 全局网卡（自动 SSH/远程端口防失联）</span>
       <span class="chip">✓ 环境变量登录纯内存不落盘</span>
       <span class="chip">✓ 屏蔽代理 QUIC / IPv6 开关</span>
     </div>
@@ -787,8 +787,8 @@
         <text x="460" y="142" text-anchor="middle" fill="#1A6E4E" font-size="14" font-weight="700">② 精简命令行版（纯无头 dfhld）</text>
         <text x="342" y="176" fill="#1C1C1E" font-size="12.5" font-weight="600">适用：Linux 服务器 / VPS / 无桌面树莓派</text>
         <text x="342" y="198" fill="#5F5E5A" font-size="12">• 体积仅 ~12MB，零 GTK 图形库依赖</text>
-        <text x="342" y="217" fill="#5F5E5A" font-size="12">• 无需 root、无需 TUN，普通用户直接跑</text>
-        <text x="342" y="236" fill="#5F5E5A" font-size="12">• 中文交互菜单 + systemd + 断网自愈</text>
+        <text x="342" y="217" fill="#5F5E5A" font-size="12">• 默认免 root 端口代理；支持 --tun 全局网卡</text>
+        <text x="342" y="236" fill="#5F5E5A" font-size="12">• 自动 SSH/入站防失联 + 远程端口不进全局</text>
         <rect x="340" y="252" width="240" height="22" rx="6" fill="#F7F7F5" stroke="#ECECE8" />
         <text x="460" y="267" text-anchor="middle" fill="#1A6E4E" font-size="11.5" font-family="monospace">dfhld-linux-x64.tar.gz (12MB)</text>
         <rect x="340" y="280" width="240" height="22" rx="6" fill="#F7F7F5" stroke="#ECECE8" />
@@ -840,15 +840,15 @@
             <td><a class="pkg-dl-link" href="https://github.com/dongfanghulian/client/releases/latest/download/dfhld-linux-x64.tar.gz"><code>dfhld-linux-x64.tar.gz</code></a></td>
             <td><span class="tag green">精简 CLI</span> <code>x86_64</code></td>
             <td>12.0 MB</td>
-            <td>无桌面 x86 Linux 服务器、云主机、WSL2、systemd 后台代理</td>
-            <td>glibc ≥ 2.36；<strong>无需 root / 无 GTK 依赖 / 不开 TUN</strong></td>
+            <td>无桌面 x86 Linux 服务器、云主机、WSL2、systemd 后台或整机 TUN</td>
+            <td>glibc ≥ 2.36；<strong>默认免 root</strong>；开启 <code>--tun</code> 全局网卡需 <code>sudo</code>（自带 SSH 防失联）</td>
           </tr>
           <tr>
             <td><a class="pkg-dl-link" href="https://github.com/dongfanghulian/client/releases/latest/download/dfhld-linux-arm64.tar.gz"><code>dfhld-linux-arm64.tar.gz</code></a></td>
             <td><span class="tag green">精简 CLI</span> <code>arm64</code></td>
             <td>11.6 MB</td>
             <td>树莓派无桌面版、甲骨文 ARM VPS、ARM 边缘服务器</td>
-            <td>glibc ≥ 2.36；<strong>无需 root / 无 GTK 依赖 / 不开 TUN</strong></td>
+            <td>glibc ≥ 2.36；<strong>默认免 root</strong>；开启 <code>--tun</code> 全局网卡需 <code>sudo</code>（自带 SSH 防失联）</td>
           </tr>
           <tr>
             <td><a class="pkg-dl-link" href="https://github.com/dongfanghulian/client/releases/latest/download/dfhl-docker-amd64.zip"><code>dfhl-docker-amd64.zip</code></a></td>
@@ -1012,7 +1012,7 @@ sudo bash ./install-tun.sh</code></pre>
       <span class="chapter-num">4</span>
       <div>
         <h2>Linux 精简命令行版（<code>dfhld</code>）使用教程</h2>
-        <div class="chapter-sub">对应安装包：<code>dfhld-linux-x64.tar.gz</code> / <code>dfhld-linux-arm64.tar.gz</code>（约 12 MB，零图形库依赖，无需 root）</div>
+        <div class="chapter-sub">对应安装包：<code>dfhld-linux-x64.tar.gz</code> / <code>dfhld-linux-arm64.tar.gz</code>（约 12 MB，零图形库依赖，默认免 root，原生支持 <code>--tun</code> 一键全局网卡接管）</div>
       </div>
     </div>
 
@@ -1073,12 +1073,34 @@ cd ~/dfhld
       <div class="figure-caption">图 4：终端中直接运行 <code>./dfhld</code> 后的交互式中文菜单实景</div>
     </div>
 
-    <h3>方式 B：常用子命令速查（脚本 / 运维使用）</h3>
+    <h3>方式 B：一键全局网卡接管（<code>--tun</code>，内置 SSH / 公网入站防失联 + 远程端口绕过）</h3>
+    <p>想让服务器上所有程序（<code>curl</code> / <code>git</code> / <code>apt</code> / Python / 游戏等）<strong>无需配置任何代理环境变量或 <code>-x</code> 参数</strong>直接走节点，只需加一个 <code>--tun</code> 参数（需要 root / <code>sudo</code>，免手动安装 <code>install-tun.sh</code>）：</p>
+    <div class="code-box">
+      <div class="code-bar"><span>一键接管全局网卡并实测出口 IP（SSH 不断线！）</span><button class="copy-btn" type="button">复制</button></div>
+      <pre><code>sudo ./dfhld up --tun                                       # rules 智能分流 + 全局网卡接管
+sudo ./dfhld up --tun --mode global                         # 全部出站走代理（入站与远程端口仍自动放行）
+sudo ./dfhld up --tun --bypass-port 2222,8080,6000-6010     # 追加自定义不进全局的端口（双向绕过）
+sudo ./dfhld up --tun --bypass-ip 1.2.3.4,100.64.0.0/10     # 追加不进全局的目标 IP / 网段
+
+# 另开终端验证：不带任何 -x 参数，直接返回节点出口 IP！
+curl -s https://ipinfo.io</code></pre>
+    </div>
+
+    <div class="callout green">
+      <span class="callout-title">🛡️ 为什么在远程 SSH 服务器上开 <code>--tun</code> 不会失联？</span>
+      1. <strong>公网入站回包全量放行</strong>：自动通过 <code>nftables</code>（或 <code>iptables</code>）conntrack 标记所有从物理网卡进来的外部连接，无论 SSH、面板还是 Web 服务回包全部走原公网出口，绝不误入虚拟网卡；<br />
+      2. <strong>活跃 SSH 零毫秒保护</strong>：自动读取当前 <code>$SSH_CONNECTION</code>、<code>/etc/ssh/sshd_config</code> 与 <code>ss</code> 实际监听端口（即使改了非标 SSH 端口也能识别），启动瞬间保护已有及新开 SSH 会话；<br />
+      3. <strong>远程端口默认不进全局</strong>：自动将 <code>22</code>（SSH）、<code>3389</code>（RDP/xRDP）、<code>5900-5910</code>（VNC）、<code>4000</code>（NoMachine）、<code>9090</code>（Cockpit）、<code>21115-21119</code>（RustDesk）及 <code>--bypass-port</code> 在入站与出站双向排除（含域名型 <code>FakeIP</code> 直连）；<br />
+      4. <strong>通用 DNS 与零残留还原</strong>：自动兼容 <code>systemd-resolved</code> 与静态 <code>/etc/resolv.conf</code>；执行 <code>./dfhld down</code> 或 <code>sudo ./dfhld doctor</code> 自动还原网卡、路由、防火墙与 DNS。也可在 <code>sudo ./dfhld</code> 菜单 → <strong>7 设置 → 5</strong> 一键开关 TUN。
+    </div>
+
+    <h3>方式 C：常用子命令速查（脚本 / 运维使用）</h3>
     <div class="code-box">
       <div class="code-bar"><span>dfhld 完整常用命令清单</span><button class="copy-btn" type="button">复制</button></div>
       <pre><code>./dfhld nodes                             # 更新订阅并列出所有节点及 ID
 ./dfhld account                           # 查看账号到期时间与剩余流量
 ./dfhld up                                # 前台启动（默认监听 127.0.0.1:10808）
+sudo ./dfhld up --tun                     # 一键接管全局网卡（自动 SSH/公网入站防失联 + 绕过远程端口）
 ./dfhld up --node 646 --lan               # 指定节点 ID，并监听 0.0.0.0:10808 允许局域网连接
 ./dfhld up --listen 0.0.0.0:10808 --block-quic --no-ipv6   # 屏蔽代理 QUIC 且仅走 IPv4
 ./dfhld up --mode global --log-level debug                 # 全局代理 + 输出逐条分流日志
@@ -1086,18 +1108,18 @@ cd ~/dfhld
 ./dfhld connections                       # 查看当前实时活跃连接与上下行字节数
 ./dfhld logs -n 200                       # 查看最近 200 行日志
 ./dfhld logs -f                           # 实时跟随日志输出
-./dfhld down                              # 优雅停止后台运行中的 dfhld
-./dfhld doctor                            # 全面自检：校验 SDK、清理残留宿主与过期状态、查规则语法</code></pre>
+./dfhld down                              # 优雅停止后台运行中的 dfhld（自动清理 TUN 与路由）
+./dfhld doctor                            # 全面自检：校验 SDK、清理残留宿主/TUN/过期状态、查规则语法</code></pre>
     </div>
 
-    <p>验证代理已就绪（支持同一端口同时走 SOCKS5 和 HTTP）：</p>
+    <p>验证代理已就绪（端口模式支持同一端口同时走 SOCKS5 和 HTTP；<code>--tun</code> 模式下直接 <code>curl https://api.ipify.org</code> 即可）：</p>
     <div class="code-box">
       <div class="code-bar"><span>验证代理连通与出口 IP</span><button class="copy-btn" type="button">复制</button></div>
       <pre><code>curl -x socks5h://127.0.0.1:10808 https://api.ipify.org
 curl -x http://127.0.0.1:10808 https://api.ipify.org</code></pre>
     </div>
 
-    <h3>方式 C：服务器开机自启（systemd）</h3>
+    <h3>方式 D：服务器开机自启（systemd）</h3>
     <p>普通用户一键开启用户级自启：执行 <code>./dfhld autostart enable</code>（如需未登录也启动，再跑一次 <code>loginctl enable-linger $USER</code>）。</p>
     <p>若希望以系统级服务部署到 <code>/opt/dfhl</code> 并使用环境变量注入凭据（不写 <code>credentials.json</code>）：</p>
     <div class="code-box">
@@ -1482,13 +1504,13 @@ docker logs --tail 100 dfhl</code></pre>
       },
       'cli-x64': {
         file: 'dfhld-linux-x64.tar.gz',
-        desc: '精简命令行版（x86_64，约 12 MB）：零 GTK 依赖、免 root、自带中文交互菜单与 systemd 后台示例，适合 x86 Linux 服务器与 VPS。',
+        desc: '精简命令行版（x86_64，约 12 MB）：零 GTK 依赖、默认免 root，原生支持 --tun 一键接管全局网卡（自动 SSH/公网入站防失联 + 远程端口不进全局），自带中文交互菜单。',
         href: '#cli',
         cta: '查看命令行版教程 →'
       },
       'cli-arm64': {
         file: 'dfhld-linux-arm64.tar.gz',
-        desc: '精简命令行版（ARM64，约 12 MB）：零 GTK 依赖、免 root、自带中文交互菜单与断网自愈，适合无桌面树莓派与甲骨文 ARM 服务器。',
+        desc: '精简命令行版（ARM64，约 12 MB）：零 GTK 依赖、默认免 root，原生支持 --tun 一键接管全局网卡（自动 SSH/公网入站防失联 + 远程端口不进全局），适合树莓派与 ARM 服务器。',
         href: '#cli',
         cta: '查看命令行版教程 →'
       },
