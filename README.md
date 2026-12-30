@@ -52,14 +52,14 @@
 | `dfhld-linux-x64.tar.gz` | x86_64 (Linux 服务器 / VPS) | 12.0 MB | [立即下载](https://github.com/dongfanghulian/client/releases/latest/download/dfhld-linux-x64.tar.gz) |
 | `dfhld-linux-arm64.tar.gz` | ARM64 (树莓派 / 甲骨文 ARM) | 11.7 MB | [立即下载](https://github.com/dongfanghulian/client/releases/latest/download/dfhld-linux-arm64.tar.gz) |
 
-### 3. 软路由 / NAS Docker 镜像版
+### 3. 软路由 / NAS Docker 镜像版（内置轻量 Web 控制台）
 
-自带 Debian 12 运行环境，**不挑宿主机 glibc/musl**，适配 iStoreOS、OpenWrt、爱快、群晖、威联通、飞牛 NAS、PVE 等；零特权运行（`--cap-drop ALL`），环境变量登录纯内存不落盘。
+自带 Debian 12 运行环境，**不挑宿主机 glibc/musl**，适配 iStoreOS、OpenWrt、爱快、群晖、威联通、飞牛 NAS、PVE 等；零特权运行（`--cap-drop ALL`），环境变量登录纯内存不落盘。内置免依赖 Web 控制台（默认 `http://<设备IP>:9090`，支持 `DFHL_WEB_PORT` / `DFHL_LISTEN` 自定义端口同机多开、网页热切节点并持久记住、一键暂停/启动代理、实时活跃连接与规则热重载）。
 
 | 版本文件 | 架构 | 大小 | 永久最新版直链 |
 | :--- | :---: | :---: | :--- |
-| `dfhl-docker-amd64.zip` | amd64 (x86 软路由 / 爱快 / NAS) | 42.0 MB | [立即下载](https://github.com/dongfanghulian/client/releases/latest/download/dfhl-docker-amd64.zip) |
-| `dfhl-docker-arm64.zip` | arm64 (R4S/R5S/R6S / 树莓派 / ARM NAS) | 49.3 MB | [立即下载](https://github.com/dongfanghulian/client/releases/latest/download/dfhl-docker-arm64.zip) |
+| `dfhl-docker-amd64.zip` | amd64 (x86 软路由 / 爱快 / NAS) | 42.1 MB | [立即下载](https://github.com/dongfanghulian/client/releases/latest/download/dfhl-docker-amd64.zip) |
+| `dfhl-docker-arm64.zip` | arm64 (R4S/R5S/R6S / 树莓派 / ARM NAS) | 49.6 MB | [立即下载](https://github.com/dongfanghulian/client/releases/latest/download/dfhl-docker-arm64.zip) |
 
 ---
 
