@@ -2,7 +2,7 @@
 
 本仓库用于提供 **东方互联（DFHL）** 各平台官方正式版客户端的备用直链下载与历史版本归档，不含任何源代码。
 
-- 📦 **当前最新版本**：[v1.8.3（Latest）](https://github.com/dongfanghulian/client/releases/latest)
+- 📦 **当前最新版本**：[v1.8.31（Latest）](https://github.com/dongfanghulian/client/releases/latest)
 - 🗂️ **历史版本归档（回退旧版）**：[查看全部 Releases](https://github.com/dongfanghulian/client/releases)
 - 📖 **Linux 全版本图文使用教程（含 3 秒智能选包向导）**：[在线查看教程](https://dongfanghulian.github.io/client/)
 - 🔐 **完整性校验文件**：[下载 SHA256SUMS.txt](https://github.com/dongfanghulian/client/releases/latest/download/SHA256SUMS.txt)
@@ -15,9 +15,9 @@
 
 | 版本文件 | 架构说明 | 大小 | 永久最新版直链 |
 | :--- | :--- | :---: | :--- |
-| `app-arm64-v8a-release.apk` | **64 位 ARM（推荐，绝大多数现代安卓手机）** | 30.7 MB | [立即下载](https://github.com/dongfanghulian/client/releases/latest/download/app-arm64-v8a-release.apk) |
+| `app-arm64-v8a-release.apk` | **64 位 ARM（推荐，绝大多数现代安卓手机）** | 30.8 MB | [立即下载](https://github.com/dongfanghulian/client/releases/latest/download/app-arm64-v8a-release.apk) |
 | `app-armeabi-v7a-release.apk` | 32 位 ARM（部分较老款安卓机型） | 29.1 MB | [立即下载](https://github.com/dongfanghulian/client/releases/latest/download/app-armeabi-v7a-release.apk) |
-| `app-x86_64-release.apk` | x86_64（安卓模拟器 / x86 平板） | 31.4 MB | [立即下载](https://github.com/dongfanghulian/client/releases/latest/download/app-x86_64-release.apk) |
+| `app-x86_64-release.apk` | x86_64（安卓模拟器 / x86 平板） | 31.5 MB | [立即下载](https://github.com/dongfanghulian/client/releases/latest/download/app-x86_64-release.apk) |
 
 ---
 
@@ -40,7 +40,7 @@
 
 | 版本文件 | 架构 | 大小 | 永久最新版直链 |
 | :--- | :---: | :---: | :--- |
-| `dfhl-linux-x64.tar.gz` | x86_64 (Intel/AMD) | 30.0 MB | [立即下载](https://github.com/dongfanghulian/client/releases/latest/download/dfhl-linux-x64.tar.gz) |
+| `dfhl-linux-x64.tar.gz` | x86_64 (Intel/AMD) | 30.1 MB | [立即下载](https://github.com/dongfanghulian/client/releases/latest/download/dfhl-linux-x64.tar.gz) |
 | `dfhl-linux-arm64.tar.gz` | ARM64 (树莓派桌面等) | 29.3 MB | [立即下载](https://github.com/dongfanghulian/client/releases/latest/download/dfhl-linux-arm64.tar.gz) |
 
 ### 2. Linux 精简命令行版（纯无头 `dfhld`，原生支持 `--tun` 全局网卡接管）
@@ -50,7 +50,7 @@
 | 版本文件 | 架构 | 大小 | 永久最新版直链 |
 | :--- | :---: | :---: | :--- |
 | `dfhld-linux-x64.tar.gz` | x86_64 (Linux 服务器 / VPS) | 12.0 MB | [立即下载](https://github.com/dongfanghulian/client/releases/latest/download/dfhld-linux-x64.tar.gz) |
-| `dfhld-linux-arm64.tar.gz` | ARM64 (树莓派 / 甲骨文 ARM) | 11.6 MB | [立即下载](https://github.com/dongfanghulian/client/releases/latest/download/dfhld-linux-arm64.tar.gz) |
+| `dfhld-linux-arm64.tar.gz` | ARM64 (树莓派 / 甲骨文 ARM) | 11.7 MB | [立即下载](https://github.com/dongfanghulian/client/releases/latest/download/dfhld-linux-arm64.tar.gz) |
 
 ### 3. 软路由 / NAS Docker 镜像版
 
