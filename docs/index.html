@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>东方互联 · Linux 全版本使用教程（v1.8.3）</title>
+  <title>东方互联 · Linux 全版本使用教程（v1.8.31）</title>
   <style>
     :root {
       --page: #F7F7F5;
@@ -661,7 +661,7 @@
     <a class="brand" href="#top">
       <span class="brand-badge">东</span>
       <span>东方互联 · Linux 全版本使用教程</span>
-      <span class="version-pill">v1.8.3</span>
+      <span class="version-pill">v1.8.31</span>
     </a>
     <nav class="nav">
       <a href="#wizard">智能选包</a>
@@ -685,13 +685,13 @@
     <div class="hero-eyebrow">自研 Rx2APP 内核 · 全架构 Debian 12 Bookworm 原生构建</div>
     <h1>一份教程看懂 Linux 全部 6 个版本怎么选、怎么装、怎么用</h1>
     <p>
-      东方互联 Linux 1.8.3 针对不同设备与使用习惯，提供了 <strong>桌面图形版（GUI）</strong>、<strong>精简命令行版（CLI）</strong>、<strong>软路由 / NAS Docker 版</strong> 三大形态，每种形态均同时提供 <strong>x86_64（AMD64）</strong> 与 <strong>ARM64（AArch64）</strong> 两种架构，底层统一搭载自研 Rx2APP 协议内核（26 种协议组合、内置地理分流、入口 IP 动态自愈、主/分流节点完全隔离）。
+      东方互联 Linux v1.8.31 针对不同设备与使用习惯，提供了 <strong>桌面图形版（GUI）</strong>、<strong>精简命令行版（CLI）</strong>、<strong>软路由 / NAS Docker 版（内置轻量 Web 控制台）</strong> 三大形态，每种形态均同时提供 <strong>x86_64（AMD64）</strong> 与 <strong>ARM64（AArch64）</strong> 两种架构，底层统一搭载自研 Rx2APP 协议内核（26 种协议组合、内置最新国内地理分流、入口 IP 动态自愈、主/分流节点完全隔离）。
     </p>
     <div class="hero-badges">
       <span class="chip green">✓ GNOME / Unity / KDE Plasma 5 &amp; 6 原生系统代理</span>
       <span class="chip blue">✓ 命令行原生 --tun 全局网卡（自动 SSH/远程端口防失联）</span>
-      <span class="chip">✓ 环境变量登录纯内存不落盘</span>
-      <span class="chip">✓ 屏蔽代理 QUIC / IPv6 开关</span>
+      <span class="chip" style="background:var(--brand-mist);color:var(--brand);font-weight:700;">✓ Docker 内置轻量 Web 控制台（:9090，支持多开自定义端口）</span>
+      <span class="chip">✓ 环境变量登录纯内存不落盘 · 屏蔽代理 QUIC / IPv6 开关</span>
     </div>
   </div>
 
@@ -714,7 +714,7 @@
       </button>
       <button type="button" class="opt-btn" data-scene="docker">
         <div class="opt-title">📦 软路由 / NAS / Docker 平台</div>
-        <div class="opt-desc">iStoreOS、OpenWrt、爱快、群晖、威联通、飞牛、PVE 等，给局域网其他设备或同机容器提供代理出口。</div>
+        <div class="opt-desc">iStoreOS、OpenWrt、爱快、群晖、威联通、飞牛、PVE 等；自带轻量 Web 控制台（:9090 可自定义），支持浏览器切节点与同机多开。</div>
       </button>
     </div>
 
@@ -762,7 +762,7 @@
         </defs>
         <!-- Top Root -->
         <rect x="290" y="12" width="340" height="54" rx="12" fill="#C8102E" />
-        <text x="460" y="36" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">东方互联 Linux v1.8.3（统一 Rx2APP 内核）</text>
+        <text x="460" y="36" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">东方互联 Linux v1.8.31（统一 Rx2APP 内核）</text>
         <text x="460" y="55" text-anchor="middle" fill="#FCEBEB" font-size="11.5">26 种协议组合 · 内置地理规则 · 入口 IP 热自愈 · 主/分流隔离</text>
 
         <!-- Connectors -->
@@ -800,14 +800,14 @@
         <text x="760" y="142" text-anchor="middle" fill="#C8102E" font-size="14" font-weight="700">③ 软路由 / NAS Docker 镜像版</text>
         <text x="642" y="176" fill="#1C1C1E" font-size="12.5" font-weight="600">适用：iStoreOS / OpenWrt / 爱快 / NAS</text>
         <text x="642" y="198" fill="#5F5E5A" font-size="12">• 自带 Debian 12 glibc，无视宿主机 musl</text>
-        <text x="642" y="217" fill="#5F5E5A" font-size="12">• 局域网共享 SOCKS5+HTTP，零特权运行</text>
-        <text x="642" y="236" fill="#5F5E5A" font-size="12">• 环境变量凭据不落盘 + 健康检查 + 重拨自愈</text>
+        <text x="642" y="217" fill="#5F5E5A" font-size="12">• 内置轻量 Web 控制台（:9090 可自定义）</text>
+        <text x="642" y="236" fill="#5F5E5A" font-size="12">• 网页热切节点/启停代理 + 同机多开 + 零特权</text>
         <rect x="640" y="252" width="240" height="22" rx="6" fill="#F7F7F5" stroke="#ECECE8" />
-        <text x="760" y="267" text-anchor="middle" fill="#C8102E" font-size="11.5" font-family="monospace">dfhl-docker-amd64.zip (42MB)</text>
+        <text x="760" y="267" text-anchor="middle" fill="#C8102E" font-size="11.5" font-family="monospace">dfhl-docker-amd64.zip (42.1MB)</text>
         <rect x="640" y="280" width="240" height="22" rx="6" fill="#F7F7F5" stroke="#ECECE8" />
-        <text x="760" y="295" text-anchor="middle" fill="#C8102E" font-size="11.5" font-family="monospace">dfhl-docker-arm64.zip (49MB)</text>
+        <text x="760" y="295" text-anchor="middle" fill="#C8102E" font-size="11.5" font-family="monospace">dfhl-docker-arm64.zip (49.6MB)</text>
       </svg>
-      <div class="figure-caption">图 1：东方互联 Linux 1.8.3 三大形态 × 双架构（6 个版本）全景选型图</div>
+      <div class="figure-caption">图 1：东方互联 Linux v1.8.31 三大形态 × 双架构（6 个版本）全景选型图</div>
     </div>
 
     <div class="table-wrap">
@@ -825,7 +825,7 @@
           <tr>
             <td><a class="pkg-dl-link" href="https://github.com/dongfanghulian/client/releases/latest/download/dfhl-linux-x64.tar.gz"><code>dfhl-linux-x64.tar.gz</code></a></td>
             <td><span class="tag blue">桌面 GUI</span> <code>x86_64</code></td>
-            <td>30.0 MB</td>
+            <td>30.1 MB</td>
             <td>Intel/AMD 桌面电脑（Ubuntu / Debian / Arch / Fedora / KDE）</td>
             <td>glibc ≥ 2.36；系统代理免 root；TUN 需一次性 <code>sudo</code> 安装服务</td>
           </tr>
@@ -846,23 +846,23 @@
           <tr>
             <td><a class="pkg-dl-link" href="https://github.com/dongfanghulian/client/releases/latest/download/dfhld-linux-arm64.tar.gz"><code>dfhld-linux-arm64.tar.gz</code></a></td>
             <td><span class="tag green">精简 CLI</span> <code>arm64</code></td>
-            <td>11.6 MB</td>
+            <td>11.7 MB</td>
             <td>树莓派无桌面版、甲骨文 ARM VPS、ARM 边缘服务器</td>
             <td>glibc ≥ 2.36；<strong>默认免 root</strong>；开启 <code>--tun</code> 全局网卡需 <code>sudo</code>（自带 SSH 防失联）</td>
           </tr>
           <tr>
             <td><a class="pkg-dl-link" href="https://github.com/dongfanghulian/client/releases/latest/download/dfhl-docker-amd64.zip"><code>dfhl-docker-amd64.zip</code></a></td>
             <td><span class="tag red">Docker 版</span> <code>amd64</code></td>
-            <td>42.0 MB</td>
-            <td>x86 软路由（iStoreOS / OpenWrt / 爱快）、群晖/威联通/飞牛 x86、PVE</td>
-            <td><strong>不挑宿主机 glibc/musl</strong>；只要能跑 Docker，<code>--cap-drop ALL</code></td>
+            <td>42.1 MB</td>
+            <td>x86 软路由（iStoreOS / OpenWrt / 爱快）、群晖/威联通/飞牛 x86、PVE（<strong>内置 Web 控制台</strong>）</td>
+            <td><strong>不挑宿主机 glibc/musl</strong>；只要能跑 Docker，<code>--cap-drop ALL</code>，支持多开换端口</td>
           </tr>
           <tr>
             <td><a class="pkg-dl-link" href="https://github.com/dongfanghulian/client/releases/latest/download/dfhl-docker-arm64.zip"><code>dfhl-docker-arm64.zip</code></a></td>
             <td><span class="tag red">Docker 版</span> <code>arm64</code></td>
-            <td>49.3 MB</td>
-            <td>ARM 软路由（R4S / R5S / R6S 刷 iStoreOS/OpenWrt）、ARM NAS、树莓派 Docker</td>
-            <td><strong>不挑宿主机 glibc/musl</strong>；只要能跑 Docker，<code>--cap-drop ALL</code></td>
+            <td>49.6 MB</td>
+            <td>ARM 软路由（R4S / R5S / R6S 刷 iStoreOS/OpenWrt）、ARM NAS、树莓派 Docker（<strong>内置 Web 控制台</strong>）</td>
+            <td><strong>不挑宿主机 glibc/musl</strong>；只要能跑 Docker，<code>--cap-drop ALL</code>，支持多开换端口</td>
           </tr>
         </tbody>
       </table>
@@ -1146,22 +1146,25 @@ journalctl -u dfhld -f</code></pre>
     <div class="chapter-head">
       <span class="chapter-num">5</span>
       <div>
-        <h2>软路由 / NAS Docker 版使用教程（支持 amd64 与 arm64）</h2>
-        <div class="chapter-sub">对应安装包：<code>dfhl-docker-amd64.zip</code> / <code>dfhl-docker-arm64.zip</code></div>
+        <h2>软路由 / NAS Docker 版使用教程（内置 Web 控制台，支持 amd64 与 arm64）</h2>
+        <div class="chapter-sub">对应安装包：<code>dfhl-docker-amd64.zip</code> / <code>dfhl-docker-arm64.zip</code> · 零 Node / 零 Nginx，自带单页 Web 管理台</div>
       </div>
     </div>
 
     <div class="callout">
       <span class="callout-title">📌 先说清楚它是什么、不是什么</span>
-      <strong>它是</strong>：运行在软路由 / NAS 上的局域网 <strong>SOCKS5 + HTTP 混合代理服务器</strong>（零特权、免折腾内核依赖）。<br />
+      <strong>它是</strong>：运行在软路由 / NAS 上的局域网 <strong>SOCKS5 + HTTP 混合代理服务器</strong>（默认端口 <code>:10808</code>），同时<strong>内置免依赖 Web 管理控制台</strong>（默认 <code>http://&lt;设备IP&gt;:9090</code>），用手机或电脑浏览器即可一键启停代理、热切节点、收藏测速、查看活跃连接、改分流规则与导日志，全程零特权、免折腾宿主机依赖。<br />
       <strong>它不是</strong>：全屋透明代理（手机连上 Wi-Fi 什么都不填不能自动走代理）。需要在手机/电脑/电视里填入软路由代理地址（如 <code>192.168.1.1:10808</code>），或在路由器上配合自己的转发规则使用。
     </div>
 
     <div class="figure">
-      <svg viewBox="0 0 900 250" width="900" height="250" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 900 264" width="900" height="264" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+          </marker>
+          <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB" />
           </marker>
           <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#C8102E" />
@@ -1172,51 +1175,182 @@ journalctl -u dfhld -f</code></pre>
         </defs>
 
         <!-- Left LAN Devices -->
-        <rect x="16" y="22" width="188" height="54" rx="10" fill="#FFFFFF" stroke="#DFDFDA" stroke-width="1.5" />
-        <text x="110" y="45" text-anchor="middle" fill="#1C1C1E" font-size="13" font-weight="700">💻 电脑 / 手机 / 电视</text>
-        <text x="110" y="64" text-anchor="middle" fill="#7C7C82" font-size="11">填代理 192.168.1.1:10808</text>
+        <rect x="16" y="16" width="194" height="54" rx="10" fill="#EAF2FF" stroke="#2563EB" stroke-width="1.5" />
+        <text x="113" y="39" text-anchor="middle" fill="#1D4ED8" font-size="13" font-weight="700">🌐 手机 / 电脑浏览器</text>
+        <text x="113" y="58" text-anchor="middle" fill="#3B82F6" font-size="11">打开 http://IP:9090 管理</text>
 
-        <rect x="16" y="96" width="188" height="54" rx="10" fill="#FFFFFF" stroke="#DFDFDA" stroke-width="1.5" />
-        <text x="110" y="119" text-anchor="middle" fill="#1C1C1E" font-size="13" font-weight="700">🐳 同机其他容器</text>
-        <text x="110" y="138" text-anchor="middle" fill="#7C7C82" font-size="11">HTTP_PROXY=…:10808</text>
+        <rect x="16" y="84" width="194" height="54" rx="10" fill="#FFFFFF" stroke="#DFDFDA" stroke-width="1.5" />
+        <text x="113" y="107" text-anchor="middle" fill="#1C1C1E" font-size="13" font-weight="700">💻 电脑 / 手机 / 电视</text>
+        <text x="113" y="126" text-anchor="middle" fill="#7C7C82" font-size="11">填代理 192.168.1.1:10808</text>
 
-        <rect x="16" y="170" width="188" height="54" rx="10" fill="#FFFFFF" stroke="#DFDFDA" stroke-width="1.5" />
-        <text x="110" y="193" text-anchor="middle" fill="#1C1C1E" font-size="13" font-weight="700">🎮 游戏机 / 下载器</text>
-        <text x="110" y="212" text-anchor="middle" fill="#7C7C82" font-size="11">SOCKS5 / HTTP 均可</text>
+        <rect x="16" y="152" width="194" height="46" rx="10" fill="#FFFFFF" stroke="#DFDFDA" stroke-width="1.5" />
+        <text x="113" y="172" text-anchor="middle" fill="#1C1C1E" font-size="12.5" font-weight="700">🐳 同机其他容器</text>
+        <text x="113" y="189" text-anchor="middle" fill="#7C7C82" font-size="11">HTTP_PROXY=…:10808</text>
+
+        <rect x="16" y="208" width="194" height="44" rx="10" fill="#FFFFFF" stroke="#DFDFDA" stroke-width="1.5" />
+        <text x="113" y="227" text-anchor="middle" fill="#1C1C1E" font-size="12.5" font-weight="700">🎮 游戏机 / 下载器</text>
+        <text x="113" y="243" text-anchor="middle" fill="#7C7C82" font-size="11">SOCKS5 / HTTP 均可</text>
 
         <!-- Arrows into Router -->
-        <path d="M 204 49 L 266 105" stroke="#64748B" stroke-width="1.6" marker-end="url(#arr2)" />
-        <path d="M 204 123 L 266 123" stroke="#64748B" stroke-width="1.6" marker-end="url(#arr2)" />
-        <path d="M 204 197 L 266 142" stroke="#64748B" stroke-width="1.6" marker-end="url(#arr2)" />
+        <path d="M 210 43 L 266 72" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrBlue)" />
+        <path d="M 210 111 L 266 132" stroke="#64748B" stroke-width="1.6" marker-end="url(#arr2)" />
+        <path d="M 210 175 L 266 164" stroke="#64748B" stroke-width="1.6" marker-end="url(#arr2)" />
+        <path d="M 210 230 L 266 190" stroke="#64748B" stroke-width="1.6" marker-end="url(#arr2)" />
 
         <!-- Center Router Container -->
-        <rect x="272" y="18" width="332" height="212" rx="16" fill="#FFFFFF" stroke="#C8102E" stroke-width="2" />
-        <rect x="272" y="18" width="332" height="38" rx="16" fill="#FCEBEB" />
-        <text x="438" y="42" text-anchor="middle" fill="#C8102E" font-size="13.5" font-weight="700">软路由 / NAS · dfhl:latest 容器</text>
-        <text x="438" y="75" text-anchor="middle" fill="#1C1C1E" font-size="12.5" font-weight="700">监听 0.0.0.0:10808（SOCKS5 + HTTP）</text>
-        <rect x="292" y="88" width="292" height="44" rx="8" fill="#F7F7F5" stroke="#ECECE8" />
-        <text x="438" y="106" text-anchor="middle" fill="#1A6E4E" font-size="11.5" font-weight="700">--network host + --cap-drop ALL（零特权）</text>
-        <text x="438" y="123" text-anchor="middle" fill="#5F5E5A" font-size="11">实时监听宿主机路由，PPPoE 重拨自动清半开连接</text>
-        <rect x="292" y="142" width="292" height="72" rx="8" fill="#F7F7F5" stroke="#ECECE8" />
-        <text x="438" y="162" text-anchor="middle" fill="#1C1C1E" font-size="12" font-weight="700">Rx2APP 智能分流引擎（Debian 12 内核）</text>
-        <text x="438" y="181" text-anchor="middle" fill="#5F5E5A" font-size="11">• 凭据环境变量纯内存驻留不落盘</text>
-        <text x="438" y="198" text-anchor="middle" fill="#5F5E5A" font-size="11">• 挂卷 /data 持久化规则、日志与缓存</text>
+        <rect x="272" y="14" width="332" height="236" rx="16" fill="#FFFFFF" stroke="#C8102E" stroke-width="2" />
+        <rect x="272" y="14" width="332" height="36" rx="16" fill="#FCEBEB" />
+        <text x="438" y="37" text-anchor="middle" fill="#C8102E" font-size="13.5" font-weight="700">软路由 / NAS · dfhl:latest 容器</text>
+
+        <rect x="292" y="58" width="292" height="44" rx="8" fill="#EAF2FF" stroke="#BFDBFE" />
+        <text x="438" y="76" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="700">内置 Web 控制台 :9090（DFHL_WEB_PORT 可改）</text>
+        <text x="438" y="93" text-anchor="middle" fill="#475569" font-size="11">热切节点 · 暂停/启动 · 活跃连接 · 规则与日志</text>
+
+        <rect x="292" y="110" width="292" height="48" rx="8" fill="#F7F7F5" stroke="#ECECE8" />
+        <text x="438" y="129" text-anchor="middle" fill="#1C1C1E" font-size="12" font-weight="700">代理出口 0.0.0.0:10808（DFHL_LISTEN 可改）</text>
+        <text x="438" y="147" text-anchor="middle" fill="#1A6E4E" font-size="11" font-weight="600">--network host + --cap-drop ALL（零特权 · 重拨自愈）</text>
+
+        <rect x="292" y="166" width="292" height="72" rx="8" fill="#F7F7F5" stroke="#ECECE8" />
+        <text x="438" y="185" text-anchor="middle" fill="#1C1C1E" font-size="12" font-weight="700">Rx2APP 智能分流引擎（Debian 12 内核）</text>
+        <text x="438" y="204" text-anchor="middle" fill="#5F5E5A" font-size="11">• 支持同机多开（换端口 + 换 /data 卷即可）</text>
+        <text x="438" y="222" text-anchor="middle" fill="#5F5E5A" font-size="11">• 网页选中的节点、收藏、规则自动持久化到 /data</text>
 
         <!-- Right Exits -->
-        <path d="M 604 86 L 672 64" stroke="#C8102E" stroke-width="2" marker-end="url(#arrRed)" />
-        <path d="M 604 162 L 672 184" stroke="#22A04F" stroke-width="2" marker-end="url(#arrGreen)" />
+        <path d="M 604 92 L 672 68" stroke="#C8102E" stroke-width="2" marker-end="url(#arrRed)" />
+        <path d="M 604 176 L 672 194" stroke="#22A04F" stroke-width="2" marker-end="url(#arrGreen)" />
 
-        <rect x="680" y="28" width="204" height="74" rx="12" fill="#FCEBEB" stroke="#C8102E" stroke-width="1.5" />
+        <rect x="680" y="28" width="204" height="78" rx="12" fill="#FCEBEB" stroke="#C8102E" stroke-width="1.5" />
         <text x="782" y="54" text-anchor="middle" fill="#C8102E" font-size="13.5" font-weight="700">🌐 海外流量 → 节点隧道</text>
-        <text x="782" y="74" text-anchor="middle" fill="#48484A" font-size="11.5">VLESS / AnyTLS / Apollo / HY2</text>
-        <text x="782" y="90" text-anchor="middle" fill="#48484A" font-size="11">入口遇阻自动热换 IP 免重启</text>
+        <text x="782" y="75" text-anchor="middle" fill="#48484A" font-size="11.5">VLESS / AnyTLS / Apollo / HY2</text>
+        <text x="782" y="92" text-anchor="middle" fill="#48484A" font-size="11">入口遇阻自动热换 IP 免重启</text>
 
-        <rect x="680" y="146" width="204" height="74" rx="12" fill="#E4F5EE" stroke="#22A04F" stroke-width="1.5" />
-        <text x="782" y="172" text-anchor="middle" fill="#1A6E4E" font-size="13.5" font-weight="700">🏠 国内 &amp; 内网 → 直连</text>
-        <text x="782" y="192" text-anchor="middle" fill="#48484A" font-size="11.5">内置地理规则 + 订阅规则</text>
-        <text x="782" y="208" text-anchor="middle" fill="#48484A" font-size="11">低延迟不消耗套餐流量</text>
+        <rect x="680" y="152" width="204" height="78" rx="12" fill="#E4F5EE" stroke="#22A04F" stroke-width="1.5" />
+        <text x="782" y="178" text-anchor="middle" fill="#1A6E4E" font-size="13.5" font-weight="700">🏠 国内 &amp; 内网 → 直连</text>
+        <text x="782" y="199" text-anchor="middle" fill="#48484A" font-size="11.5">最新地理库 + 真实国内解析</text>
+        <text x="782" y="216" text-anchor="middle" fill="#48484A" font-size="11">低延迟不消耗套餐流量</text>
       </svg>
-      <div class="figure-caption">图 5：软路由 / NAS Docker 版局域网共享代理拓扑与双路分流示意图</div>
+      <div class="figure-caption">图 5：软路由 / NAS Docker 版（含内置 Web 控制台）拓扑与双路分流示意图</div>
+    </div>
+
+    <h3>✨ 全新内置轻量 Web 控制台（打开 <code>http://&lt;设备IP&gt;:9090</code> 即用）</h3>
+    <p>无需额外安装任何前端容器或反向代理，直接内嵌于 <code>dfhld</code> 中（纯静态自包含、无外部 CDN、断网局域网也能毫秒打开）。支持明暗主题与手机自适应排版，精简无商店冗余，保留 5 个高频管理页签：</p>
+
+    <div class="figure">
+      <svg viewBox="0 0 900 320" width="900" height="320" xmlns="http://www.w3.org/2000/svg">
+        <!-- Browser Frame -->
+        <rect x="12" y="10" width="876" height="300" rx="14" fill="#F4F5F7" stroke="#DFDFDA" stroke-width="1.5" />
+        <!-- Browser Top Bar -->
+        <rect x="12" y="10" width="876" height="34" rx="14" fill="#1E1E24" />
+        <circle cx="34" cy="27" r="5" fill="#EF4444" />
+        <circle cx="50" cy="27" r="5" fill="#F59E0B" />
+        <circle cx="66" cy="27" r="5" fill="#22C55E" />
+        <rect x="92" y="17" width="320" height="20" rx="6" fill="#2D2D37" />
+        <text x="104" y="31" fill="#E4E4E7" font-size="11" font-family="monospace">http://192.168.1.1:9090</text>
+        <rect x="650" y="17" width="96" height="20" rx="6" fill="#3A1C21" />
+        <text x="698" y="31" text-anchor="middle" fill="#FF8E9D" font-size="10.5" font-weight="700">容器：主线路 #1</text>
+        <text x="872" y="31" text-anchor="end" fill="#A1A1AA" font-size="10.5" font-family="monospace">面板 :9090 | 代理 :10808</text>
+
+        <!-- Sidebar -->
+        <rect x="26" y="56" width="166" height="242" rx="10" fill="#FFFFFF" stroke="#E4E7EC" />
+        <rect x="38" y="68" width="24" height="24" rx="6" fill="#C8102E" />
+        <text x="50" y="85" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">东</text>
+        <text x="70" y="80" fill="#14171F" font-size="12" font-weight="700">东方互联</text>
+        <text x="70" y="92" fill="#667085" font-size="9.5">Docker 控制台</text>
+
+        <rect x="36" y="106" width="146" height="26" rx="6" fill="#FCEBEB" />
+        <text x="46" y="123" fill="#C8102E" font-size="11.5" font-weight="700">⚡ 总览与节点</text>
+        <text x="46" y="148" fill="#48484A" font-size="11.5">🔗 活跃连接</text>
+        <rect x="150" y="136" width="24" height="16" rx="8" fill="#F1F3F6" />
+        <text x="162" y="148" text-anchor="middle" fill="#667085" font-size="10" font-family="monospace">18</text>
+        <text x="46" y="172" fill="#48484A" font-size="11.5">🧭 分流规则</text>
+        <text x="46" y="196" fill="#48484A" font-size="11.5">📋 访问日志</text>
+        <rect x="150" y="184" width="24" height="16" rx="8" fill="#FCEBEB" />
+        <text x="162" y="196" text-anchor="middle" fill="#C8102E" font-size="10" font-weight="700" font-family="monospace">2</text>
+        <text x="46" y="220" fill="#48484A" font-size="11.5">⚙️ 设置与自检</text>
+
+        <!-- Sidebar Quota -->
+        <line x1="36" y1="242" x2="182" y2="242" stroke="#E4E7EC" />
+        <text x="38" y="259" fill="#667085" font-size="10">剩余流量</text>
+        <text x="180" y="259" text-anchor="end" fill="#14171F" font-size="10" font-weight="700" font-family="monospace">148.6 / 200 GB</text>
+        <rect x="38" y="266" width="142" height="5" rx="3" fill="#E4E7EC" />
+        <rect x="38" y="266" width="106" height="5" rx="3" fill="#16A34A" />
+        <text x="38" y="286" fill="#667085" font-size="9.5">到期 2027-11-07 · 环境变量登录</text>
+
+        <!-- Main Top Hero Card -->
+        <rect x="206" y="56" width="668" height="114" rx="10" fill="#FFFFFF" stroke="#E4E7EC" />
+        <circle cx="226" cy="82" r="6" fill="#22C55E" />
+        <text x="240" y="86" fill="#14171F" font-size="15" font-weight="800">日本 91 高速流媒体 DF2 · V</text>
+        <rect x="438" y="71" width="90" height="20" rx="10" fill="#E4F5EE" />
+        <text x="483" y="85" text-anchor="middle" fill="#15803D" font-size="10.5" font-weight="700">运行中 · VLESS</text>
+        <text x="240" y="106" fill="#667085" font-size="10.5" font-family="monospace">出口 142.91.104.103 · 在线 14h 28m · 内存 37.8 MB</text>
+
+        <!-- Big Contrast Power Button -->
+        <rect x="652" y="68" width="62" height="36" rx="9" fill="#FFFFFF" stroke="#DFDFDA" />
+        <text x="683" y="90" text-anchor="middle" fill="#14171F" font-size="11.5" font-weight="700">↻ 重载</text>
+        <rect x="722" y="68" width="138" height="36" rx="9" fill="#C8102E" />
+        <text x="791" y="91" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">■ 暂停代理</text>
+        <text x="791" y="116" text-anchor="middle" fill="#15803D" font-size="9.5" font-weight="600">暂停后变绿钮「▶ 启动代理」</text>
+
+        <!-- Metrics Strip -->
+        <rect x="220" y="124" width="146" height="36" rx="7" fill="#F1F3F6" />
+        <text x="230" y="138" fill="#667085" font-size="9.5">实时速率</text>
+        <text x="230" y="153" fill="#14171F" font-size="11" font-weight="700" font-family="monospace">↓ 4.2 MB/s ↑ 380 KB/s</text>
+
+        <rect x="376" y="124" width="150" height="36" rx="7" fill="#F1F3F6" />
+        <text x="386" y="138" fill="#667085" font-size="9.5">分流模式</text>
+        <rect x="386" y="142" width="54" height="14" rx="4" fill="#C8102E" />
+        <text x="413" y="152" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">智能分流</text>
+        <rect x="446" y="142" width="54" height="14" rx="4" fill="#FFFFFF" stroke="#DFDFDA" />
+        <text x="473" y="152" text-anchor="middle" fill="#667085" font-size="9.5">全局代理</text>
+
+        <rect x="536" y="124" width="324" height="36" rx="7" fill="#F1F3F6" />
+        <text x="546" y="138" fill="#667085" font-size="9.5">局域网代理地址（HTTP &amp; SOCKS5 混合）</text>
+        <text x="546" y="153" fill="#14171F" font-size="11" font-weight="700" font-family="monospace">192.168.1.1:10808</text>
+        <rect x="758" y="139" width="92" height="16" rx="4" fill="#FFFFFF" stroke="#DFDFDA" />
+        <text x="804" y="150" text-anchor="middle" fill="#14171F" font-size="9.5">复制测通命令</text>
+
+        <!-- Node Grid Card -->
+        <rect x="206" y="182" width="668" height="116" rx="10" fill="#FFFFFF" stroke="#E4E7EC" />
+        <text x="220" y="203" fill="#14171F" font-size="12" font-weight="700">线路节点（点击卡片免重启容器热切换并记住）</text>
+        <rect x="692" y="189" width="76" height="20" rx="5" fill="#F1F3F6" stroke="#DFDFDA" />
+        <text x="730" y="203" text-anchor="middle" fill="#14171F" font-size="10">全部测速</text>
+        <rect x="776" y="189" width="84" height="20" rx="5" fill="#F1F3F6" stroke="#DFDFDA" />
+        <text x="818" y="203" text-anchor="middle" fill="#14171F" font-size="10">刷新订阅</text>
+
+        <rect x="220" y="218" width="204" height="66" rx="8" fill="#FCEBEB" stroke="#C8102E" stroke-width="1.5" />
+        <text x="232" y="238" fill="#14171F" font-size="11.5" font-weight="700">日本 91 高速流媒体 · V</text>
+        <text x="412" y="238" text-anchor="end" fill="#F59E0B" font-size="12">★</text>
+        <text x="232" y="270" fill="#667085" font-size="10" font-family="monospace">VLESS</text>
+        <text x="412" y="270" text-anchor="end" fill="#15803D" font-size="10.5" font-weight="700" font-family="monospace">62 ms</text>
+
+        <rect x="438" y="218" width="204" height="66" rx="8" fill="#FFFFFF" stroke="#E4E7EC" />
+        <text x="450" y="238" fill="#14171F" font-size="11.5" font-weight="700">香港 93 DF1 流媒体</text>
+        <text x="630" y="238" text-anchor="end" fill="#F59E0B" font-size="12">★</text>
+        <text x="450" y="270" fill="#667085" font-size="10" font-family="monospace">VLESS</text>
+        <text x="630" y="270" text-anchor="end" fill="#15803D" font-size="10.5" font-weight="700" font-family="monospace">34 ms</text>
+
+        <rect x="656" y="218" width="204" height="66" rx="8" fill="#FFFFFF" stroke="#E4E7EC" />
+        <text x="668" y="238" fill="#14171F" font-size="11.5" font-weight="700">美国 03 AI 专线</text>
+        <text x="848" y="238" text-anchor="end" fill="#AEAEB2" font-size="12">☆</text>
+        <text x="668" y="270" fill="#667085" font-size="10" font-family="monospace">APOLLO</text>
+        <text x="848" y="270" text-anchor="end" fill="#B45309" font-size="10.5" font-weight="700" font-family="monospace">164 ms</text>
+      </svg>
+      <div class="figure-caption">图 6：Docker 内置轻量 Web 控制台示意图（支持一键暂停/恢复、免重启热切节点、活跃连接、可视化规则与增强日志）</div>
+    </div>
+
+    <div class="cards-3">
+      <div class="mini-card">
+        <h4>🔴🟢 大号撞色启停不失联</h4>
+        <p>点击红色 <strong>「■ 暂停代理」</strong> 仅停止代理端口，<strong>Web 控制台保持在线且容器健康</strong>；需要时点绿色 <strong>「▶ 启动代理」</strong> 秒级恢复。</p>
+      </div>
+      <div class="mini-card">
+        <h4>🖱️ 不写 DFHL_NODE 自动记节点</h4>
+        <p>启动时建议<strong>不填 <code>DFHL_NODE</code></strong>，进网页随心点选节点即可免重启热切换，并自动保存到 <code>/data/config/config.yaml</code>，重启不丢失。</p>
+      </div>
+      <div class="mini-card">
+        <h4>🧩 同机多开自由改端口</h4>
+        <p>直接用 <code>DFHL_LISTEN</code>、<code>DFHL_WEB_PORT</code> 与 <code>DFHL_INSTANCE_NAME</code> 区分多个容器；填 <code>DFHL_WEB=off</code> 可按需关闭网页界面。</p>
+      </div>
     </div>
 
     <h3>4 步完成部署</h3>
@@ -1229,9 +1363,10 @@ journalctl -u dfhld -f</code></pre>
 docker image inspect dfhl:latest --format '{{.Architecture}}'   # 应输出 amd64 或 arm64</code></pre>
     </div>
 
-    <p><strong>第 3 步：启动容器（二选一：docker run 或 docker compose）</strong></p>
+    <p><strong>第 3 步：启动容器（单容器最简命令，无需写死节点）</strong></p>
+    <p>镜像默认已自动监听代理 <code>0.0.0.0:10808</code> 与 Web 控制台 <code>0.0.0.0:9090</code>，不再需要在命令末尾手写 <code>up --listen</code>。传了邮箱密码后打开网页<strong>免重复登录直接进主控台</strong>（如果不传账号密码，也可以直接启动后在网页里登录一次）：</p>
     <div class="code-box">
-      <div class="code-bar"><span>方式一：docker run 一键启动</span><button class="copy-btn" type="button">复制</button></div>
+      <div class="code-bar"><span>方式一：docker run 一键启动（推荐单容器）</span><button class="copy-btn" type="button">复制</button></div>
       <pre><code>docker run -d --name dfhl \
   --restart unless-stopped \
   --network host \
@@ -1240,7 +1375,7 @@ docker image inspect dfhl:latest --format '{{.Architecture}}'   # 应输出 amd6
   -e DFHL_PASSWORD='你的密码' \
   -e TZ=Asia/Shanghai \
   -v /mnt/sda1/dfhl-data:/data \
-  dfhl:latest up --listen 0.0.0.0:10808</code></pre>
+  dfhl:latest</code></pre>
     </div>
 
     <div class="code-box">
@@ -1250,11 +1385,41 @@ docker compose up -d     # OpenWrt / 老版系统可用 docker-compose up -d
 docker compose logs -f</code></pre>
     </div>
 
-    <p><strong>第 4 步：验证健康状态与出口连通</strong></p>
+    <h3>同机多开多个容器（自定义端口与面板口令保护）</h3>
+    <p>如果想在同一台软路由 / NAS 上同时跑多个独立出口（比如一个给全家日常用、一个固定美区专线），只需为每个容器分配不同的 <strong>容器名</strong>、<strong><code>DFHL_LISTEN</code> 代理端口</strong>、<strong><code>DFHL_WEB_PORT</code> 控制台端口</strong> 和 <strong>宿主机挂载卷目录</strong>，并用 <code>DFHL_INSTANCE_NAME</code> 给浏览器标签页打上清晰标识：</p>
+    <div class="code-box">
+      <div class="code-bar"><span>同机双容器示例（端口 10808/9090 与 10809/9091 互不冲突）</span><button class="copy-btn" type="button">复制</button></div>
+      <pre><code># 容器 1（默认端口 10808 + Web 控制台 9090）
+docker run -d --name dfhl-main \
+  --restart unless-stopped --network host --cap-drop ALL \
+  -e DFHL_EMAIL='你的邮箱' -e DFHL_PASSWORD='你的密码' \
+  -e DFHL_LISTEN='0.0.0.0:10808' \
+  -e DFHL_WEB_PORT='9090' \
+  -e DFHL_INSTANCE_NAME='主线路 #1' \
+  -v /mnt/sda1/dfhl-main:/data \
+  dfhl:latest
+
+# 容器 2（自定义代理 10809 + Web 控制台 9091 + 可选面板访问口令）
+docker run -d --name dfhl-us \
+  --restart unless-stopped --network host --cap-drop ALL \
+  -e DFHL_EMAIL='你的邮箱' -e DFHL_PASSWORD='你的密码' \
+  -e DFHL_LISTEN='0.0.0.0:10809' \
+  -e DFHL_WEB_PORT='9091' \
+  -e DFHL_INSTANCE_NAME='美区专线 #2' \
+  -e DFHL_WEB_SECRET='自定义面板口令' \
+  -v /mnt/sda1/dfhl-us:/data \
+  dfhl:latest</code></pre>
+    </div>
+
+    <p><strong>第 4 步：打开 Web 控制台并验证出口连通</strong></p>
+    <ul>
+      <li>浏览器访问 <code>http://&lt;软路由或NAS局域网IP&gt;:9090</code>（多开容器则访问自定义端口如 <code>:9091</code>），即可选节点、点「全部测速」、查看实时速率与访问日志。</li>
+      <li>终端也可直接命令行验通：</li>
+    </ul>
     <div class="code-box">
       <div class="code-bar"><span>验收命令</span><button class="copy-btn" type="button">复制</button></div>
       <pre><code>docker ps                                                      # STATUS 变为 healthy 即就绪
-docker logs dfhl | tail -20                                    # 看到「Rx2APP 本地代理已就绪：0.0.0.0:10808」
+docker logs dfhl | tail -20                                    # 看到「Web 控制台已就绪」与「Rx2APP 本地代理已就绪」
 curl -x socks5h://127.0.0.1:10808 https://api.ipify.org        # 返回节点出口 IP
 docker exec dfhl /opt/dfhl/dfhld connections                   # 查看实时活跃连接</code></pre>
     </div>
@@ -1263,7 +1428,7 @@ docker exec dfhl /opt/dfhl/dfhld connections                   # 查看实时活
     <div class="cards-3">
       <div class="mini-card">
         <h4>📡 局域网直达免转发</h4>
-        <p>host 模式下 <code>0.0.0.0:10808</code> 直接监听在软路由本机，局域网设备直接填写软路由 IP 即可连上。</p>
+        <p>host 模式下代理端口 <code>:10808</code> 与 Web 控制台 <code>:9090</code> 直接开在软路由本机，局域网手机/电脑直接输入软路由 IP 即可访问，不用折腾桥接端口映射。</p>
       </div>
       <div class="mini-card">
         <h4>🔄 断网重拨自动恢复</h4>
@@ -1282,13 +1447,18 @@ docker exec dfhl /opt/dfhl/dfhld connections                   # 查看实时活
           <tr><th>环境变量</th><th>默认值</th><th>说明</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>DFHL_EMAIL</code> / <code>DFHL_PASSWORD</code></td><td>必填</td><td>账号邮箱与密码，纯内存登录不写盘</td></tr>
-          <tr><td><code>DFHL_NODE</code></td><td>自动首节点</td><td>指定节点 ID（用 <code>docker exec dfhl /opt/dfhl/dfhld nodes</code> 查）或唯一名称片段</td></tr>
-          <tr><td><code>DFHL_MODE</code></td><td><code>rules</code></td><td><code>rules</code>（国内直连其余走代理）或 <code>global</code>（全局代理）</td></tr>
+          <tr><td><code>DFHL_EMAIL</code> / <code>DFHL_PASSWORD</code></td><td>推荐填写</td><td>环境变量登录，<strong>仅驻留内存不落盘</strong>；不填也可启动后打开 Web 控制台登录一次</td></tr>
+          <tr><td><code>DFHL_LISTEN</code></td><td><code>0.0.0.0:10808</code></td><td>HTTP + SOCKS5 混合代理监听地址与端口，多开时改为如 <code>0.0.0.0:10809</code></td></tr>
+          <tr><td><code>DFHL_WEB_PORT</code></td><td><code>9090</code></td><td>内置 Web 控制台端口（支持自定义如 <code>9091</code>；填 <code>off</code> 可彻底关闭 Web 界面）</td></tr>
+          <tr><td><code>DFHL_WEB</code></td><td>—</td><td>完整 Web 监听地址（如 <code>127.0.0.1:9090</code> 或 <code>off</code>），优先级高于 <code>DFHL_WEB_PORT</code></td></tr>
+          <tr><td><code>DFHL_WEB_SECRET</code></td><td>空（免密）</td><td>可选的 Web 面板访问口令；留空则局域网直进，设置后进网页需输一次口令（Cookie 记住）</td></tr>
+          <tr><td><code>DFHL_INSTANCE_NAME</code></td><td>空</td><td>可选多容器标识名（如 <code>主线路 #1</code>），显示在网页标题与控制台顶部</td></tr>
+          <tr><td><code>DFHL_NODE</code></td><td>留空（推荐）</td><td><strong>建议不填</strong>，直接进 Web 控制台选节点并自动持久化；若填写则重启容器时优先回到该节点</td></tr>
+          <tr><td><code>DFHL_MODE</code></td><td><code>rules</code></td><td><code>rules</code>（智能分流：国内直连其余走代理）或 <code>global</code>（全局代理），网页可随时热切换</td></tr>
           <tr><td><code>DFHL_FINAL</code></td><td><code>proxy</code></td><td>未命中规则的流量兜底：<code>proxy</code> 或 <code>direct</code></td></tr>
           <tr><td><code>DFHL_BLOCK_QUIC</code></td><td><code>false</code></td><td>设为 <code>true</code> 屏蔽代理 QUIC (UDP 443)，避免弱网视频白屏</td></tr>
           <tr><td><code>DFHL_IPV6</code></td><td><code>true</code></td><td>设为 <code>false</code> 仅走 IPv4</td></tr>
-          <tr><td><code>DFHL_LOG_LEVEL</code></td><td><code>info</code></td><td>设为 <code>debug</code> 输出逐条分流连接日志便于排查</td></tr>
+          <tr><td><code>DFHL_LOG_LEVEL</code></td><td><code>info</code></td><td>终端日志级别（<code>info</code> / <code>debug</code>）；Web 控制台「访问日志」始终实时记录</td></tr>
           <tr><td><code>TZ</code></td><td><code>Asia/Shanghai</code></td><td>日志本地时区</td></tr>
         </tbody>
       </table>
@@ -1304,19 +1474,20 @@ docker exec dfhl /opt/dfhl/dfhld connections                   # 查看实时活
 
     <div class="tab-panel active" id="tab-istore">
       <p><strong>x86_64 软路由</strong>下 <code>amd64</code> 版；<strong>R4S / R5S / R6S 等 ARM 软路由</strong>下 <code>arm64</code> 版。</p>
-      <p>在 iStore 应用商店装好 Docker（记得把 Docker 存储目录设到大容量硬盘/U 盘），SSH 上去执行上面的 <code>docker load</code> 与 <code>docker run</code> 即可；也可以在网页「Docker → 容器 → 添加」中选网络模式为 <strong>host</strong>，填入环境变量并把硬盘目录挂载到容器的 <code>/data</code>。</p>
+      <p>在 iStore 应用商店装好 Docker（记得把 Docker 存储目录设到大容量硬盘/U 盘），SSH 上去执行上面的 <code>docker load</code> 与 <code>docker run</code> 即可；也可以在网页「Docker → 容器 → 添加」中选网络模式为 <strong>host</strong>，填入环境变量并把硬盘目录挂载到容器的 <code>/data</code>。启动后直接打开 <code>http://&lt;软路由IP&gt;:9090</code> 即可网页选节点；同机多开只需在环境变量里改 <code>DFHL_LISTEN</code> 与 <code>DFHL_WEB_PORT</code>。</p>
     </div>
     <div class="tab-panel" id="tab-ikuai">
       <p>爱快仅支持 <strong>x86_64</strong>，请下载 <code>dfhl-docker-amd64.zip</code>。</p>
-      <p>先在「系统设置 → 磁盘管理」中给 Docker 划出独立存储分区；再进入「高级应用 → Docker → 镜像管理」上传 <code>dfhl-docker-amd64.tar.gz</code>；新建容器时网络选 <strong>host</strong>，环境变量填入 <code>DFHL_EMAIL</code>、<code>DFHL_PASSWORD</code>、<code>TZ</code>，挂载目录映射到 <code>/data</code>。</p>
+      <p>先在「系统设置 → 磁盘管理」中给 Docker 划出独立存储分区；再进入「高级应用 → Docker → 镜像管理」上传 <code>dfhl-docker-amd64.tar.gz</code>；新建容器时网络选 <strong>host</strong>，环境变量填入 <code>DFHL_EMAIL</code>、<code>DFHL_PASSWORD</code>、<code>TZ</code>（多开再加 <code>DFHL_LISTEN</code> 与 <code>DFHL_WEB_PORT</code>），挂载目录映射到 <code>/data</code>。启动后浏览器打开 <code>http://&lt;爱快IP&gt;:9090</code> 即可可视化选线路。</p>
     </div>
     <div class="tab-panel" id="tab-nas">
       <p>Intel/AMD 机型下 <code>amd64</code> 版，ARM 处理器机型下 <code>arm64</code> 版。</p>
-      <p>打开 Container Manager（或 Docker 套件）→ 映像 → 从本地文件导入 <code>.tar.gz</code> → 新建容器：网络勾选「使用与 Docker Host 相同的网络」，环境变量添加 <code>DFHL_EMAIL</code> / <code>DFHL_PASSWORD</code> / <code>TZ</code>，存储空间把任意共享文件夹挂载到 <code>/data</code>，自动重启勾选「总是 / unless-stopped」。</p>
+      <p>打开 Container Manager（或 Docker 套件）→ 映像 → 从本地文件导入 <code>.tar.gz</code> → 新建容器：网络勾选「使用与 Docker Host 相同的网络」，环境变量添加 <code>DFHL_EMAIL</code> / <code>DFHL_PASSWORD</code> / <code>TZ</code>（也可以不填账号，启动后进网页登录），存储空间把任意共享文件夹挂载到 <code>/data</code>，自动重启勾选「总是 / unless-stopped」。启动后访问 <code>http://&lt;NAS内网IP&gt;:9090</code> 即可在浏览器管理。</p>
     </div>
     <div class="tab-panel" id="tab-client">
-      <p>假设您的软路由 / NAS 局域网 IP 是 <code>192.168.1.1</code>，端口为 <code>10808</code>：</p>
+      <p>假设您的软路由 / NAS 局域网 IP 是 <code>192.168.1.1</code>，端口为 <code>10808</code>（若多开则换成对应 <code>DFHL_LISTEN</code> 端口）：</p>
       <ul>
+        <li><strong>浏览器管理面板</strong>：同一局域网任意手机/电脑打开 <code>http://192.168.1.1:9090</code> 即可一键复制代理地址与 <code>curl</code> 测通命令</li>
         <li><strong>Windows</strong>：设置 → 网络和 Internet → 代理 → 手动设置代理，填入 <code>192.168.1.1</code>，端口 <code>10808</code></li>
         <li><strong>macOS</strong>：系统设置 → 网络 → 详细信息 → 代理 → 勾选网页代理 (HTTP/HTTPS) 或 SOCKS 代理，填 <code>192.168.1.1:10808</code></li>
         <li><strong>iPhone / Android</strong>：Wi-Fi 详情 → 配置代理 → 手动，服务器 <code>192.168.1.1</code>，端口 <code>10808</code></li>
@@ -1377,10 +1548,15 @@ docker exec dfhl /opt/dfhl/dfhld connections                   # 查看实时活
         <text x="796" y="78" text-anchor="middle" fill="#48484A" font-size="11">默认走 proxy</text>
         <text x="796" y="94" text-anchor="middle" fill="#7C7C82" font-size="10.5">未命中全部兜底</text>
       </svg>
-      <div class="figure-caption">图 6：Rx2APP 规则引擎匹配优先级（从左到右首条命中即生效）</div>
+      <div class="figure-caption">图 7：Rx2APP 规则引擎匹配优先级（从左到右首条命中即生效）</div>
     </div>
 
-    <p>规则文件位于：CLI 版在 <code>./dfhl/rules/</code>（或 <code>~/.config/dfhl/rules/</code>），Docker 版在宿主机挂载目录的 <code>config/rules/</code> 下：</p>
+    <div class="callout green">
+      <span class="callout-title">💡 Docker 用户可直接网页可视化修改并热生效</span>
+      使用新版 Docker 镜像时，不必 SSH 上去手改文本文件：直接打开 Web 控制台 <code>http://&lt;设备IP&gt;:9090</code> → 切到 <strong>「🧭 分流规则」</strong> 页签，即可可视化增删 <code>apps.yaml</code> 节点分组并编辑 <code>direct.txt</code> / <code>proxy.txt</code> / <code>block.txt</code>；点 <strong>「保存并热生效」</strong> 时会自动校验语法（写错自动回滚）并秒级热重载，无需重启容器！
+    </div>
+
+    <p>若希望手动编辑文件，它们分别位于：CLI 版在 <code>./dfhl/rules/</code>（或 <code>~/.config/dfhl/rules/</code>），Docker 版在宿主机挂载目录的 <code>config/rules/</code> 下：</p>
     <div class="code-box">
       <div class="code-bar"><span>apps.yaml 示例：指定域名组走特定线路或直连</span><button class="copy-btn" type="button">复制</button></div>
       <pre><code>- name: 流媒体专线
@@ -1416,9 +1592,9 @@ docker exec dfhl /opt/dfhl/dfhld connections                   # 查看实时活
     </details>
 
     <details class="faq">
-      <summary>2. Docker 容器显示运行中，但局域网手机/电脑连不上 10808 端口？</summary>
+      <summary>2. Docker 容器显示运行中，但局域网手机/电脑连不上 10808 代理或 9090 控制台？</summary>
       <div class="faq-body">
-        请检查两处：① 启动命令必须带 <code>--listen 0.0.0.0:10808</code>（默认的 <code>127.0.0.1</code> 只允许本机连）；② 网络模式是否选了 <strong>host</strong>；③ 检查软路由/服务器本机防火墙（如 ufw / firewalld / OpenWrt 区域规则）是否放行局域网访问 10808 端口。
+        请检查三处：① 确认网络模式选了 <strong>host</strong>；② 若您自定义过 <code>DFHL_LISTEN</code> 或 <code>DFHL_WEB</code>，请确保地址写的是 <code>0.0.0.0:端口</code> 而不是 <code>127.0.0.1:端口</code>（镜像默认 <code>DFHL_LISTEN=0.0.0.0:10808</code>、<code>DFHL_WEB_PORT=9090</code> 均已对局域网开放）；③ 检查软路由/服务器本机防火墙（如 ufw / firewalld / OpenWrt 区域规则）是否放行局域网访问对应端口。
       </div>
     </details>
 
@@ -1451,7 +1627,22 @@ docker exec dfhl /opt/dfhl/dfhld connections                   # 查看实时活
     </details>
 
     <details class="faq">
-      <summary>7. 万能排障自检命令（分享日志前已自动脱敏，仍请留意隐藏账号）</summary>
+      <summary>7. 同机要跑多个 Docker 容器，9090 控制台端口或 10808 代理端口冲突怎么改？</summary>
+      <div class="faq-body">
+        只需在第二个容器中通过环境变量改端口并挂载独立数据卷目录，例如：<code>-e DFHL_LISTEN=0.0.0.0:10809 -e DFHL_WEB_PORT=9091 -e DFHL_INSTANCE_NAME='美区专线 #2' -v /mnt/sda1/dfhl-2:/data</code>。若某个容器不需要 Web 界面，传 <code>-e DFHL_WEB=off</code> 即可彻底关闭面板端口。
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>8. 在 Web 控制台点「暂停代理」会杀掉容器吗？网页选的新节点重启容器后会变回去吗？</summary>
+      <div class="faq-body">
+        <strong>① 暂停不退出容器</strong>：点红色「■ 暂停代理」仅关闭代理内核与 10808 端口，Web 控制台（9090）依然在线且 Docker 健康状态保持 <code>healthy</code>，随时点绿色「▶ 启动代理」秒级恢复。<br />
+        <strong>② 节点持久记住</strong>：网页切换节点会自动写入挂载卷的 <code>/data/config/config.yaml</code>。只要启动容器时<strong>没有写死 <code>DFHL_NODE</code> 环境变量</strong>，重启容器后会自动连回您最后在网页里选中的节点。
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>9. 万能排障自检命令（Docker 也可在 Web 控制台「设置与自检」页一键执行）</summary>
       <div class="faq-body">
         <div class="code-box">
           <div class="code-bar"><span>一键排障命令</span><button class="copy-btn" type="button">复制</button></div>
@@ -1472,7 +1663,7 @@ docker logs --tail 100 dfhl</code></pre>
   </section>
 
   <footer>
-    东方互联 · Linux 全版本使用教程（v1.8.3 · Rx2APP） · <a class="pkg-dl-link" href="https://github.com/dongfanghulian/client" target="_blank" rel="noopener">返回全平台客户端下载中心</a> · <a class="pkg-dl-link" href="https://github.com/dongfanghulian/client/releases" target="_blank" rel="noopener">查看历史版本归档</a>
+    东方互联 · Linux 全版本使用教程（v1.8.31 · Rx2APP） · <a class="pkg-dl-link" href="https://github.com/dongfanghulian/client" target="_blank" rel="noopener">返回全平台客户端下载中心</a> · <a class="pkg-dl-link" href="https://github.com/dongfanghulian/client/releases" target="_blank" rel="noopener">查看历史版本归档</a>
   </footer>
 </main>
 
@@ -1516,13 +1707,13 @@ docker logs --tail 100 dfhl</code></pre>
       },
       'docker-x64': {
         file: 'dfhl-docker-amd64.zip',
-        desc: '软路由 / NAS Docker 版（amd64，约 42 MB）：内含 dfhl-docker-amd64.tar.gz 与 compose 模板，适配 x86 iStoreOS / OpenWrt / 爱快 / 群晖 / 威联通 / PVE。',
+        desc: '软路由 / NAS Docker 版（amd64，42.1 MB）：内置免依赖 Web 控制台（:9090，支持多开自定义端口与网页热切节点），适配 x86 iStoreOS / OpenWrt / 爱快 / 群晖 / 威联通 / PVE。',
         href: '#docker',
         cta: '查看 Docker 部署步骤 →'
       },
       'docker-arm64': {
         file: 'dfhl-docker-arm64.zip',
-        desc: '软路由 / NAS Docker 版（arm64，约 49 MB）：内含 dfhl-docker-arm64.tar.gz 与 compose 模板，适配 R4S / R5S / R6S / 树莓派 / ARM NAS，无视宿主机 musl。',
+        desc: '软路由 / NAS Docker 版（arm64，49.6 MB）：内置免依赖 Web 控制台（:9090，支持多开自定义端口与网页热切节点），适配 R4S / R5S / R6S / 树莓派 / ARM NAS，无视宿主机 musl。',
         href: '#docker',
         cta: '查看 Docker 部署步骤 →'
       }
